@@ -21,8 +21,12 @@ on:
         description: "SHA-256 printed by scripts/make-ci-bundle.py (empty: print the downloaded hash instead of verifying)"
         required: false
         default: ""
+      runner:
+        description: "Runner image label (macos-26, macos-15, macos-26-intel); GitHub's arm64 macOS capacity is shared"
+        required: true
+        default: "macos-26"
       xcode:
-        description: "Xcode version of the macos-26 image (/Applications/Xcode_<version>.app)"
+        description: "Xcode version on that image (/Applications/Xcode_<version>.app)"
         required: true
         default: "26.6"
 
@@ -47,7 +51,7 @@ jobs:
     # macOS 26 carries the Xcode 26 line and the arm64 Homebrew the build expects (same runner as
     # UniXNU/.github/workflows/macos.yml). The addon is built for -target arm64-apple-ios17.0, so the
     # iPhoneOS 17 deployment target is used with the runner's iPhoneOS SDK.
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 360
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode }}.app/Contents/Developer
