@@ -61,8 +61,8 @@ jobs:
           fail() { echo "::error::$1"; exit 1; }
           [ -n "$BUNDLE_TAG" ] || fail "bundle_tag is required (release tag with the socrates-ci archive)"
           [ -d "$DEVELOPER_DIR" ] || fail "Xcode not found at $DEVELOPER_DIR; installed: $(printf '%s ' /Applications/Xcode_*.app)"
-          if ! [[ "${UNIXNU_UNIQUE_CHIP_ID:-}" =~ ^[0-9a-fA-F]{8}$ ]]; then
-            fail "Set the repository secret UNIXNU_UNIQUE_CHIP_ID: the device platform seed, 8 hex digits"
+          if ! [[ "${UNIXNU_UNIQUE_CHIP_ID:-}" =~ ^(0x)?[0-9a-fA-F]{1,16}$ ]]; then
+            fail "Set the repository secret UNIXNU_UNIQUE_CHIP_ID: the platform seed from socrates-unique-chip-id.txt (0x + 16 hex digits)"
           fi
 
       - name: Download the workspace archive
