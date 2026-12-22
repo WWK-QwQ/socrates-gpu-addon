@@ -1,0 +1,177 @@
+name: gpu-addon
+
+# Build the AdrenoMetal userspace addon (Turnip + NativeAdrenoMetal.bundle + adrenoprobed + owner
+# trust + gpuaddon.bin) and repack the socrates payload and boot image on a macOS runner. The kernel
+# is not rebuilt here: the archive from scripts/make-ci-bundle.py carries the Linux-built kernel and
+# tree (with the Apple inputs); the runner only does the macOS-only part with Xcode's iPhoneOS SDK,
+# Rust 1.98 + rust-src, Meson/Mesa and codesign.
+#
+# Prepare the archive on the Linux host, attach it to a GitHub release of THIS repository, then run
+# this workflow. See docs/gpu-userspace.md ("GitHub Actions") in the device repository for the full
+# step list, the secret and the artifact names.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_tag:
+        description: "Release tag holding the socrates-ci*.tar.gz asset from scripts/make-ci-bundle.py"
+        required: true
+        default: "ci-1"
+      bundle_sha256:
+        description: "SHA-256 printed by scripts/make-ci-bundle.py (empty: print the downloaded hash instead of verifying)"
+        required: false
+        default: ""
+      xcode:
+        description: "Xcode version of the macos-26 image (/Applications/Xcode_<version>.app)"
+        required: true
+        default: "26.6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpu-addon-${{ github.ref }}-${{ inputs.bundle_tag }}
+  cancel-in-progress: false
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  addon:
+    # macOS 26 carries the Xcode 26 line and the arm64 Homebrew the build expects (same runner as
+    # UniXNU/.github/workflows/macos.yml). The addon is built for -target arm64-apple-ios17.0, so the
+    # iPhoneOS 17 deployment target is used with the runner's iPhoneOS SDK.
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode }}.app/Contents/Developer
+      UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
+    steps:
+      - name: Check the inputs
+        env:
+          BUNDLE_TAG: ${{ inputs.bundle_tag }}
+          XCODE: ${{ inputs.xcode }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ -n "$BUNDLE_TAG" ] || fail "bundle_tag is required (release tag with the socrates-ci archive)"
+          [ -d "$DEVELOPER_DIR" ] || fail "Xcode not found at $DEVELOPER_DIR; installed: $(printf '%s ' /Applications/Xcode_*.app)"
+          if ! [[ "${UNIXNU_UNIQUE_CHIP_ID:-}" =~ ^[0-9a-fA-F]{8}$ ]]; then
+            fail "Set the repository secret UNIXNU_UNIQUE_CHIP_ID: the device platform seed, 8 hex digits"
+          fi
+
+      - name: Download the workspace archive
+        env:
+          BUNDLE_TAG: ${{ inputs.bundle_tag }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bundle"
+          gh release download "$BUNDLE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'socrates-ci*.tar.gz' --dir "$RUNNER_TEMP/bundle"
+          archive=$(ls "$RUNNER_TEMP/bundle"/socrates-ci*.tar.gz | head -n 1)
+          actual=$(shasum -a 256 "$archive" | awk '{print $1}')
+          echo "archive : $archive"
+          echo "sha256  : $actual"
+          if [ -n "$BUNDLE_SHA256" ] && [ "$actual" != "$BUNDLE_SHA256" ]; then
+            echo "::error::bundle SHA-256 mismatch: got $actual, expected $BUNDLE_SHA256"
+            exit 1
+          fi
+          tar -xzf "$archive" -C "$RUNNER_TEMP/bundle"
+          for path in UniXNU/unixnu UniXNU-socrates/board.toml UniXNU-socrates/seeds/data-seed.dbr \
+                      uefi-socrates/BootShim/BootShim.S UniXNU/out/socrates/ipados-17.7.11-21H461/socrates/kernel/kernel.macho; do
+            [ -e "$RUNNER_TEMP/bundle/$path" ] || { echo "::error::the archive has no $path"; exit 1; }
+          done
+          echo "workspace: $(du -sh "$RUNNER_TEMP/bundle" | cut -f1)"
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: |
+          brew install dtc llvm lld cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef zstd
+          {
+            echo "$HOME/.cargo/bin"
+            echo "/opt/homebrew/opt/llvm/bin"
+            echo "/opt/homebrew/opt/lld/bin"
+            echo "/opt/homebrew/opt/bison/bin"
+          } >> "$GITHUB_PATH"
+          rustup toolchain install 1.98.0 --profile minimal --component rust-src --target aarch64-apple-ios
+          export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/bison/bin:$PATH"
+          # Fail fast, naming the tool, before the long build.
+          ok=1
+          for t in clang xcodebuild make git ninja cmake dtc mformat mcopy rustc cargo xcrun \
+                   glslangValidator glslc spirv-val bison; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; ok=0; }
+          done
+          for t in llvm-as llvm-objcopy; do
+            [ -f "/opt/homebrew/opt/llvm/bin/$t" ] || { echo "missing tool: $t"; ok=0; }
+          done
+          xcrun --sdk iphoneos --show-sdk-path || ok=0
+          xcodebuild -version || ok=0
+          rustc +1.98.0 --version || ok=0
+          exit $((1 - ok))
+
+      - name: Relink the build tree
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/bundle/UniXNU"
+          # The tree came from the Linux host with absolute symlinks; re-create them for this path.
+          python3 unixnu defconfig socrates_defconfig -D ../UniXNU-socrates
+          python3 unixnu tree -D ../UniXNU-socrates
+          ls -l out/socrates/ipados-17.7.11-21H461/socrates/tree/drivers/AdrenoMetal \
+                out/socrates/ipados-17.7.11-21H461/socrates/tree/drivers/Adreno740
+
+      - name: Build the userspace addon, payload and boot image
+        working-directory: ${{ runner.temp }}/bundle/UniXNU-socrates
+        env:
+          UNIXNU_UEFI: ${{ runner.temp }}/bundle/uefi-socrates
+        run: |
+          set -euo pipefail
+          scripts/build-gpu-userspace.sh
+          image="$RUNNER_TEMP/bundle/UniXNU/out/socrates/ipados-17.7.11-21H461/socrates/boot/boot.img"
+          ls -l "$image"
+          shasum -a 256 "$image"
+
+      - name: Collect logs and hashes
+        if: always()
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/bundle/UniXNU/out/socrates/ipados-17.7.11-21H461/socrates"
+          mkdir -p "$RUNNER_TEMP/report"
+          cp -a "$out/boot/boot.img" "$out/boot/boot.json" "$RUNNER_TEMP/report/" 2>/dev/null || true
+          cp -a "$out/payload/payload.json" "$RUNNER_TEMP/report/" 2>/dev/null || true
+          cp -a "$out/logs/"*.log "$RUNNER_TEMP/report/" 2>/dev/null || true
+          tree="$out/tree"
+          for file in build/gpuaddon.bin build/adreno-metal-plugin/owner-trust.bundle \
+                      build/adreno-metal-plugin/trust.json build/adreno-metal-plugin/owner-trust.json; do
+            [ -f "$tree/$file" ] && cp -a "$tree/$file" "$RUNNER_TEMP/report/" || true
+          done
+          (cd "$RUNNER_TEMP/report" && shasum -a 256 -- *) > "$RUNNER_TEMP/SHA256SUMS.txt" || true
+          mv "$RUNNER_TEMP/SHA256SUMS.txt" "$RUNNER_TEMP/report/SHA256SUMS.txt" 2>/dev/null || true
+          {
+            echo "## socrates GPU addon"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/report/SHA256SUMS.txt" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the boot image, addon inputs and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: socrates-gpu-addon
+          path: ${{ runner.temp }}/report
+          retention-days: 1
+          if-no-files-found: warn
+
+      - name: Remove the extracted workspace
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/report"
