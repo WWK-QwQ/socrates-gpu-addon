@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gpu-addon-${{ github.ref }}-${{ inputs.bundle_tag }}
+  group: gpu-addon-${{ github.ref }}-${{ inputs.bundle_tag }}-${{ inputs.runner }}
   cancel-in-progress: false
 
 env:
