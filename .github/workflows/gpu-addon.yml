@@ -29,6 +29,10 @@ on:
         description: "Xcode version on that image (/Applications/Xcode_<version>.app)"
         required: true
         default: "26.6"
+      seed_gib:
+        description: "Grow the Data seed's APFS container to this many GiB (minimum 3; 0 keeps the 32 MiB seed, which cannot hold the ~30 MB addon)"
+        required: true
+        default: "3"
 
 permissions:
   contents: read
@@ -136,8 +140,19 @@ jobs:
         working-directory: ${{ runner.temp }}/bundle/UniXNU-socrates
         env:
           UNIXNU_UEFI: ${{ runner.temp }}/bundle/uefi-socrates
+          SEED_GIB: ${{ inputs.seed_gib }}
         run: |
           set -euo pipefail
+          # The 32 MiB Data seed's APFS container cannot hold the ~30 MB addon (the kernel's first boot
+          # wrote 9 of 10 files and got ENOSPC on the last large one). Grow the container on this Mac
+          # (seed-data-grow.py needs diskutil) and pass the grown seed to the payload.
+          if [ "$SEED_GIB" != "0" ]; then
+            seed="seeds/data-seed-${SEED_GIB}gib.dbr"
+            python3 "$RUNNER_TEMP/bundle/UniXNU/scripts/seed-data-grow.py" --gib "$SEED_GIB" \
+              seeds/data-seed.dbr "$seed"
+            export UNIXNU_DATA_SEED="$PWD/$seed"
+            shasum -a 256 "$seed"
+          fi
           scripts/build-gpu-userspace.sh
           image="$RUNNER_TEMP/bundle/UniXNU/out/socrates/ipados-17.7.11-21H461/socrates/boot/boot.img"
           ls -l "$image"
@@ -152,6 +167,7 @@ jobs:
           cp -a "$out/boot/boot.img" "$out/boot/boot.json" "$RUNNER_TEMP/report/" 2>/dev/null || true
           cp -a "$out/payload/payload.json" "$RUNNER_TEMP/report/" 2>/dev/null || true
           cp -a "$out/logs/"*.log "$RUNNER_TEMP/report/" 2>/dev/null || true
+          cp -a "$RUNNER_TEMP/bundle/UniXNU-socrates/seeds/"data-seed-*gib.dbr "$RUNNER_TEMP/report/" 2>/dev/null || true
           tree="$out/tree"
           for file in build/gpuaddon.bin build/adreno-metal-plugin/owner-trust.bundle \
                       build/adreno-metal-plugin/trust.json build/adreno-metal-plugin/owner-trust.json; do
