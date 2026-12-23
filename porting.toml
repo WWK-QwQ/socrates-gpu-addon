@@ -50,8 +50,8 @@ paths = [
   "scripts/sheng-abl-dtb.py",
   "scripts/check-sheng-fv.py",
 ]
-inputs = ["Redmi K60 Pro（socrates）板级配置。"]
-configuration = ["proprietary-files.txt"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。", "已发布的 huoxk/uefi-socrates 固件源码和该仓库 local-inputs.sha256 所列的本地构建输入。"]
+configuration = ["proprietary-files.txt", "UEFI 源码提交 f4c67d3fe15f61e00888e546769baff7b56d90a3，通过 --uefi 或 UNIXNU_UEFI 指定。"]
 procedure = ["配置本地依赖后运行 python3 -B scripts/check-socrates-config.py。"]
 findings = ["固件预检核对 Socrates DSC、配置和 ABL DTB 的 SHA-256，不再引用平板 DTB。没有下载源时只核对本地输入。缺少本机 VPU 文件与哈希，暂停平板视频固件打包。",
   "保留板级固件取材清单。"]
@@ -63,6 +63,11 @@ next_action = ["核对 Socrates UEFI 来源和正式固件输入。"]
 kind = "source"
 reference = "proprietary-files.txt"
 result = "保留板级固件取材清单。"
+
+[[area.evidence]]
+kind = "source"
+reference = "https://github.com/huoxk/uefi-socrates/tree/f4c67d3fe15f61e00888e546769baff7b56d90a3"
+result = "发布的 Socrates 板级 DSC、FDF、内存映射与固件配置。配套 DTB 校验通过，完整固件构建和实机复测待完成。"
 
 [[area]]
 id = "cpu"
