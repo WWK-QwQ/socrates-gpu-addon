@@ -1,0 +1,69 @@
+diff --git a/scripts/appsync/BacklightMode.m b/scripts/appsync/BacklightMode.m
+index fd6a80e..9a8afd9 100644
+--- a/scripts/appsync/BacklightMode.m
++++ b/scripts/appsync/BacklightMode.m
+@@ -9,16 +9,47 @@
+ #import <string.h>
+ 
+ static BOOL (*originalInit)(id, SEL, long long);
++static BOOL (*originalSetPropClient)(id, SEL, id, NSString *, id);
++static BOOL (*originalSetProp)(id, SEL, id, NSString *);
++
++static BOOL isZeroBlankRequest(id prop, NSString *key) {
++    if (!key) return NO;
++    if ([key isEqualToString:@"DisplayBrightnessFactor"] ||
++        [key isEqualToString:@"DisplayBrightnessFactorZero"]) {
++        if ([prop isKindOfClass:[NSNumber class]] && [prop floatValue] <= 0.0f) return YES;
++    } else if ([key isEqualToString:@"DisplayBrightnessFactorWithFade"]) {
++        if ([prop isKindOfClass:[NSDictionary class]]) {
++            id factor = [(NSDictionary *)prop objectForKey:@"DisplayBrightnessFactor"];
++            if ([factor isKindOfClass:[NSNumber class]] && [factor floatValue] <= 0.0f) return YES;
++        } else if ([prop isKindOfClass:[NSNumber class]] && [prop floatValue] <= 0.0f) {
++            return YES;
++        }
++    } else if ([key isEqualToString:@"DisplayMode"]) {
++        if ([prop isKindOfClass:[NSNumber class]] && [prop intValue] == 0) return YES;
++    }
++    return NO;
++}
+ 
+ static BOOL initBLControl(id self, SEL command, long long mode) {
+     return originalInit(self, command, mode == 3 ? 1 : mode);
+ }
+ 
++static BOOL hookedSetPropClient(id self, SEL command, id prop, NSString *key, id client) {
++    if (isZeroBlankRequest(prop, key)) return YES;
++    return originalSetPropClient(self, command, prop, key, client);
++}
++
++static BOOL hookedSetProp(id self, SEL command, id prop, NSString *key) {
++    if (isZeroBlankRequest(prop, key)) return YES;
++    return originalSetProp(self, command, prop, key);
++}
++
+ __attribute__((constructor)) static void start(void) {
+     if (strcmp(getprogname(), "backboardd")) return;
+     @autoreleasepool {
+         dlopen("/System/Library/PrivateFrameworks/CoreBrightness.framework/CoreBrightness", RTLD_NOW);
+-        Method method = class_getInstanceMethod(objc_getClass("BrightnessSystemInternal"), sel_registerName("initBLControl:"));
++        Class cls = objc_getClass("BrightnessSystemInternal");
++        Method method = class_getInstanceMethod(cls, sel_registerName("initBLControl:"));
+         char type[16] = "";
+         if (method) method_getArgumentType(method, 2, type, sizeof(type));
+         if (!method || method_getNumberOfArguments(method) != 3 || !strchr("qQlL", type[0]) || !type[0]) {
+@@ -26,6 +57,14 @@ static BOOL initBLControl(id self, SEL command, long long mode) {
+             return;
+         }
+         originalInit = (void *)method_setImplementation(method, (IMP)initBLControl);
+-        NSLog(@"[UniXNU backlight] physical brightness control selected");
++        Method mClient = class_getInstanceMethod(cls, sel_registerName("setProperty:forKey:client:"));
++        if (mClient && method_getNumberOfArguments(mClient) == 5) {
++            originalSetPropClient = (void *)method_setImplementation(mClient, (IMP)hookedSetPropClient);
++        }
++        Method mPlain = class_getInstanceMethod(cls, sel_registerName("setProperty:forKey:"));
++        if (mPlain && method_getNumberOfArguments(mPlain) == 4) {
++            originalSetProp = (void *)method_setImplementation(mPlain, (IMP)hookedSetProp);
++        }
++        NSLog(@"[UniXNU backlight] physical brightness control selected (no-zero-blank)");
+     }
+ }

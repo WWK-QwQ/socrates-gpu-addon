@@ -1,0 +1,23 @@
+version = 1
+[boot]
+timeout = 3
+default = "xnu"
+[kits]
+autoload = false
+[[entry]]
+id = "xnu"
+title = "Boot socrates 16K (DPU UBWC 4.0)"
+type = "xnu"
+path = "Payloads/kernel.macho"
+initrd = "Payloads/scratch-data.img"
+args = "sheng-touch=4 -v serial=3 debug=0x14e kt_fixed_zones=120 -no_slto_panic use_contiguous_hint=0 native-source-storage=1 native-ufs-root=1 ufs-rp=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=3 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-legacy-phase=4 offline-key-events=1 aks=1 aks-sls=3 offline-hid-input=1 offline-hid-home=1 touch=4 touch-hid=1 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 dpu=4 vsync=60 vsync-fixed=1 disable-watchdogd=1 lite=1 -apfs_shared_datavolume data-persist=2 gpu-power=9 gpu-addon=1 fb-gpu=1 gpu-metal=1 gpu-dcvs=1 fb-half=2 build-tag=E16G text-fixup0=dyld_shared_cache_arm64e.01,4061920,e85d31d00865773908060037,e85d31d0086577391f2003d5 buttons=1 adsp=2 battery=1 adsp-fw=modem: audio=1 audio-test=1 backlight=1 wifi=5 wifi-aj=0 no-lc=1 log=1 dpu-scanout=2 dpu-ubwc=2 ca-free-wakeup=1 kernel_stack_pages=2 log-sys=1 log-audio=1"
+[[entry]]
+id = "reset"
+title = "Restart"
+type = "action"
+action = "reset"
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"

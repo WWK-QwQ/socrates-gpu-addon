@@ -1,0 +1,26 @@
+# Proprietary inputs of the Xiaomi Redmi K60 Pro (socrates).
+# Files stay out of Git: scripts/extract-files.py copies them to .cache/firmware/
+# and checks every listed file against its SHA-256.
+#
+# path|sha256       path relative to the source (a dump directory, a mounted partition, an ssh path or the fetch base)
+# -path|sha256      optional file: a missing one is reported, not an error
+# @fetch BASE       public mirror used when no source is given
+#
+# Adreno 740 from vendor_a + Xiaomi production-signed ZAP (b02/mdt, oem_id=0x72) from odm_a OS3.0.304.0.WMKCNXM
+-vendor/firmware/a740_sqe.fw|96fee336424b139100fc60b5b45a907360e4b3936d7e1d00406b9bd80ca48473
+-vendor/firmware/a740_zap.b00|2fb7b6afa4387a8ba81e1faf0c35ac1c6fd6294118426d5b45946d75f4e3e339
+-vendor/firmware/a740_zap.b01|21c0afb7418fe901d688327bbc7423898cc3d6ca93d77adff8294c6fca30fbcd
+-vendor/firmware/a740_zap.b02|539c872e57df3b779d5ed08dbb3142eae6eddae013ee3f043b762a7089f8ff84
+-vendor/firmware/a740_zap.elf|3cbdf8d0ca6744c368170e8d248c409c3b93963e56fa1ef0d3951eae0ef5148b
+-vendor/firmware/a740_zap.mdt|85fb99a52610af201769e936bbdabd892b2297837c3bfc0bb5af9f5078f574b6
+-vendor/firmware/gmu_gen70200.bin|1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98
+
+# Goodix GT9916R loaded by socrates TWRP 3.7.1_12 v9.0
+-recovery/firmware/goodix_cfg_group_m11.bin|a730e3f1238d651c531bc375fb477c6036f7112570cbc98220bf5e50a6f8af79
+-recovery/firmware/goodix_firmware_m11.bin|1e647510cdc4c0293aa06fa7cb5d0a2f3558fcc151ac2785786fa6c31b560509
+
+# Existing 16K boot image, from the Socrates UEFI checkout. No firmware download.
+-Resources/DTBs/socrates.dtb|f739dd68c661ec3d9aaf0c9f6b2cf4248091021c64c6068989194d6b0b6be607
+
+# Compatibility input for UniXNU build-sheng-source-drivers.py, not the Goodix panel.
+-novatek/novatek_nt36532_n81a_fw_csot.bin|750508bb4d75472d35ce5852ec8470d66afa6bf4a4274c136b3759034260ef59

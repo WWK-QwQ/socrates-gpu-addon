@@ -1,0 +1,5 @@
+# Copy to local.toml for machine-specific source overrides.
+# [[source]]
+# kind = "soc"
+# name = "sm8550"
+# local = "/absolute/path/to/UniXNU-sm8550-common"

@@ -1,0 +1,343 @@
+schema_version = 1
+
+[device]
+name = "socrates"
+soc = "SM8550"
+os_profile = "ios-27.0.1-24A446"
+summary = "Redmi K60 Pro 的 iOS 27.0.1、16 KiB 设备仓库整理基线。"
+
+[[area]]
+id = "configuration"
+status = "implemented"
+components = ["AdrenoFirmware", "AdrenoPM4", "ArmSmmu4K", "Sm8550Platform", "VirtioMmioBlock"]
+paths = [
+  "board.toml",
+  ".gitignore",
+  "local.toml.example",
+  "feeds.toml",
+  "unixnu.lock",
+  ".gitmodules",
+  "configs/sheng*",
+  "dts/sheng.dts",
+  "scripts/check-socrates-config.py",
+]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["board.toml"]
+procedure = ["配置本地依赖后运行 python3 -B scripts/check-socrates-config.py。"]
+findings = ["只保留 Socrates iOS 24A446 目标。共享配置按 arm64e、SM8550、iOS 顺序加载。",
+  "Socrates 设备配置已解析为 iOS 27.0.1（24A446）、arm64e、16 KiB。"]
+completion = ["核对正式依赖固定版本。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对正式依赖固定版本。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "board.toml"
+result = "Socrates 设备配置已解析为 iOS 27.0.1（24A446）、arm64e、16 KiB。"
+
+[[area]]
+id = "firmware"
+status = "implemented"
+components = ["DarwinBoot", "ShengPreflight", "XnuPrelink"]
+paths = [
+  "proprietary-files.txt",
+  "scripts/stage-socrates-dtb.py",
+  "scripts/extract-files.py",
+  "scripts/*sheng-firmware.py",
+  "scripts/import-sheng-uefi.py",
+  "scripts/check-sheng.py",
+  "scripts/build-uefi-sheng.sh",
+  "scripts/sheng-abl-dtb.py",
+  "scripts/check-sheng-fv.py",
+]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["proprietary-files.txt"]
+procedure = ["配置本地依赖后运行 python3 -B scripts/check-socrates-config.py。"]
+findings = ["固件预检核对 Socrates DSC、配置和 ABL DTB 的 SHA-256，不再引用平板 DTB。没有下载源时只核对本地输入。缺少本机 VPU 文件与哈希，暂停平板视频固件打包。",
+  "保留板级固件取材清单。"]
+completion = ["核对 Socrates UEFI 来源和正式固件输入。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对 Socrates UEFI 来源和正式固件输入。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "proprietary-files.txt"
+result = "保留板级固件取材清单。"
+
+[[area]]
+id = "cpu"
+status = "planned"
+components = ["ArmCpu"]
+paths = ["configs/socrates_ios27_defconfig"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["configs/socrates_ios27_defconfig"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["保留本地 Socrates CPU 配置。"]
+completion = ["按原机 CPU 拓扑复核启动参数。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["按原机 CPU 拓扑复核启动参数。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "configs/socrates_ios27_defconfig"
+result = "保留本地 Socrates CPU 配置。"
+
+[[area]]
+id = "memory"
+status = "planned"
+components = ["ArmDTPlatform"]
+paths = ["dts/socrates.dts"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["dts/socrates.dts"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["XNU 从 Socrates DTS 生成 ADT，保留启动帧缓冲和五个基带区域。",
+  "保留板级设备树及内存描述。"]
+completion = ["核对保留区及 DMA 输入。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对保留区及 DMA 输入。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "dts/socrates.dts"
+result = "保留板级设备树及内存描述。"
+
+[[area]]
+id = "storage"
+status = "implemented"
+components = ["AppleKeyStoreState", "RamBlock", "ShengUfs", "VerifiedRoot"]
+paths = ["development/local-patches/ShengUfs.patch", "patches/ShengUfs/socrates.patch", "scripts/prepare-socrates-ufs.py", "scripts/stage-aston-root-policies.py", "scripts/build-gop-legacy-display-27.py", "board.toml"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["ShengUfs 固定于 d9cdb02ce0f9a601224612cbbc791dc71c101801。标准配置省略 ufs-rp=1。"]
+procedure = ["由正常打包入口执行 prepare-socrates-ufs.py storage，在隔离源码上应用补丁并生成 UFS 存储归档。"]
+findings = ["设备补丁同时用于存储归档和驱动编译检查，子模块保留上游内容。补丁包含 SMMU 接管修复和可选的并行读取。"]
+completion = ["实机核对启动与 UFS 读写，再单独测试并行读取。"]
+limits = ["并行读取尚未实机测试，默认关闭。"]
+next_action = ["在专项测试中对比同一镜像的读取耗时、UFS 超时和 rp= 计数。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "patches/ShengUfs/socrates.patch"
+result = "固定基线上的六个补丁文件与日常版驱动源码一致。主机模型测试通过，存储归档和驱动编译检查均使用同一份补丁后源码。"
+
+[[area]]
+id = "display"
+status = "planned"
+components = ["GopFramebuffer"]
+paths = [
+  "package/M11Panel.h",
+  "package/AppleARMBacklight.cpp",
+  "package/DisplayGate.h",
+  "patches/xnu-12377/socrates-backlight-overlay-mount.patch",
+  "development/local-patches/unixnu-backlight-mode.patch",
+  "development/socrates-ui/SocratesUI.m",
+  "development/socrates-ui/README.md",
+]
+inputs = ["Redmi K60 Pro（socrates）M11 OLED 背光、灵动岛/状态栏布局与 16 KiB 显示配置。"]
+configuration = ["backlight=1，vsync=120，M11Panel DBV 下限 8，kMinNits=1/kMidNits=2，CoreBrightness 息屏防置零补丁与 /private/var/ngpu/light 双目录挂载；SocratesUI.dylib 灵动岛整体上移 -8.83 pt、状态栏 18 pt 边距钳制及键盘听写通知风暴节流修复。"]
+procedure = ["按仓库 README 整理板级输入，合入 M11 OLED 背光、亮屏恢复补丁及 SocratesUI 布局/键盘防风暴适配源码。"]
+findings = ["工作区 16 KiB 实机已验证 M11 OLED 背光调节、低亮度下限（DBV 8）、息屏亮屏后持续可调、120Hz 刷新、灵动岛单层遮盖挖孔、状态栏左右对齐及键盘输入流畅修复；本仓库尚未执行完整重建。环境光挂起。"]
+completion = ["从本仓库干净构建并复测亮度控制与息屏唤醒。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["从本仓库干净构建并复测亮度控制与息屏唤醒。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "package/AppleARMBacklight.cpp"
+result = "保存 M11 OLED 背光驱动、最低亮度下限与唤醒重同步逻辑，配套 UniXNUBacklight.dylib 挂载与 CoreBrightness 息屏防置零补丁。"
+
+[[area]]
+id = "input"
+status = "planned"
+components = ["QcomGeniSpi", "ShengHidInput", "ShengNovatekTouch"]
+paths = ["package/GoodixTouchProbe.cpp", "firmware/novatek/*"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["package/GoodixTouchProbe.cpp"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["Goodix 使用 sheng-touch=4。共享构建仍读取 Novatek 输入，文件移至本地固件缓存。",
+  "保存 Goodix 板级代码。"]
+completion = ["核对 Socrates 触控配置和默认驱动选择。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对 Socrates 触控配置和默认驱动选择。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "package/GoodixTouchProbe.cpp"
+result = "保存 Goodix 板级代码。"
+
+[[area]]
+id = "gpu"
+status = "planned"
+components = ["Adreno740", "NativeMetal"]
+paths = [
+  "scripts/build-adreno740-kits.py",
+  "package/GpuMemoryPool.cpp",
+  "package/ShengDpu9Backend.cpp",
+  "package/tests/sheng_dpu9_backend_host.cpp",
+]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["scripts/build-adreno740-kits.py"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["保留日常版 socrates-canvas=1、dpu-scanout=0 和 dpu-ubwc=2。参数不代表硬件直出已经启用。",
+  "保存本机 GPU 构建配置改动。"]
+completion = ["核对 NativeMetal 与显示版本。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对 NativeMetal 与显示版本。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "scripts/build-adreno740-kits.py"
+result = "保存本机 GPU 构建配置改动。"
+
+[[area]]
+id = "network"
+status = "planned"
+components = ["Ath12kWifi", "QcaBluetooth", "QcomDwc3"]
+paths = [
+  "package/QcomDwc3.cpp",
+  "package/UsbProbe.cpp",
+  "drivers/QcomDwc3",
+  "scripts/build-gop-legacy-display-27.py",
+  "scripts/check-sheng-dp-host.py",
+  "package/WifiProbe.cpp",
+  "board.toml",
+  "scripts/check-bluetooth-runtime.py",
+  "scripts/check-wifi-event.py",
+]
+inputs = ["Redmi K60 Pro（socrates）WCN7850 Wi-Fi 7 电源轨与 PCIe0 PHY 配置（对照 live.dtb 与 WoA-socrates）。"]
+configuration = ["wifi=5 wifi-aj=0，PMIC reg 0x45=3，kRails 电压（smpg5=1000/smpg2=980/smpg4=1350/smpg6=1900 mV）及 PCIe0 PHY 电源轨（ldoe1=880/ldoe3=1200/ldof3=912 mV）。"]
+procedure = ["按仓库 README 整理板级输入，保留 WCN7850 电源轨与 PCIe0 PHY 适配。"]
+findings = ["USB 编译和源码哈希记录统一使用 package/QcomDwc3.cpp。复用 ABL 留下的 SID 0x40 映射并选择 USB 2.0 UTMI。共享子模块提供 PHY 和 UCSI 头文件，构建记录跟随实际的 iPhone USB ABI 文件。",
+  "蓝牙检查改用 Socrates 设备树和独立的旧版种子记录。Wi-Fi 事件测试改用主仓库共享补丁。",
+  "工作区实机已可正常开启 Wi-Fi 并扫描到周围网络；本仓库整理后尚未重新构建验证关联与吞吐。"]
+completion = ["从本仓库干净构建并分别验证 Wi-Fi 连接与蓝牙。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["完整构建后核对 USB 源码哈希，实机验证 Mac 首次识别和拔插重连。分别验证 Wi-Fi 连接与蓝牙。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "scripts/build-gop-legacy-display-27.py"
+result = "USB 编译步骤仅选择板级源码，缺少源码或共享头文件时停止。"
+
+[[area.evidence]]
+kind = "source"
+reference = "package/WifiProbe.cpp"
+result = "保留 WCN7850 PMIC、电源轨电压与 PCIe0 PHY 电源轨适配。"
+
+[[area]]
+id = "audio"
+status = "planned"
+components = ["NativeIOA2Audio"]
+paths = [
+  "development/e16g/README.md",
+  "package/AudioProbe.cpp",
+  "package/SocratesHapticsReady.cpp",
+  "package/BootLog.c",
+  "package/AdspProbe.cpp",
+  "package/tests/socrates_haptics_host.py",
+  "development/haptics/*",
+]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["development/e16g/README.md"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["AudioProbe 启动参数对齐为 audio=1 和 adsp-fw=modem:。日常测试中关机菜单有振动，桌面长按与普通开关无感。时钟实验仅保留源码。",
+  "E16G 历史实机已确认播放与录音。整理后的标准打包尚未验证。",
+  "E16AI 实机通过 USB 读到四个 NativeIOA2Device，各有一个客户端，未发现 /product/haptics 或 AHSFirmwareReadyNotifier。E16AJ 在 iOS 27 设备树增加触感能力，并在 PM8550B 探测和 Actuator 注册成功后发布就绪通知。E16AJ 实机已读到两者及 79 个非零包络、14 次启动、14 次停止，写入错误为零，用户未感觉到振动。",
+  "E16AK 单独在日常版 16K 配方中启用开机双脉冲，保持 1400 mV、5714 µs，选用 SPMI 输入并启用自动谐振、闭环制动。短触感保持 20 ms，取消立即停止，末次采样后 30 ms 超时。主机模拟及 518/518 打包检查通过。"]
+completion = ["把 E16G 配方接入标准构建并进行播放、录音回归。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["对比关机菜单和主屏长按触感，读取 SocratesHapticsStats 及 [haptics] 的 boot-mask、hpwr、fault、play 和 boost。", "把 E16G 配方接入标准构建并进行播放、录音回归。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "development/e16g/README.md"
+result = "E16G 历史实机已确认播放与录音。整理后的标准打包尚未验证。"
+
+[[area]]
+id = "power"
+status = "planned"
+components = []
+paths = ["board.toml"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["board.toml"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["配置启用 adsp=2、battery=1 和 backlight=1。",
+  "保留已有板级配置，电源适配结果待重新归档。"]
+completion = ["分别记录按键、电量和休眠实测。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["分别记录按键、电量和休眠实测。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "board.toml"
+result = "保留已有板级配置，电源适配结果待重新归档。"
+
+[[area]]
+id = "packaging"
+status = "implemented"
+components = []
+paths = [
+  "scripts/package.sh",
+  ".github/workflows/package.yml",
+  "development/inherited-workflows/*",
+  "scripts/policies/*",
+  "scripts/macos-lab/*",
+  "scripts/*macos*.py",
+  "scripts/*-image.sh",
+  "scripts/pack27-gpu.sh",
+  "scripts/cycle27.sh",
+  "scripts/package-sheng-*.py",
+  "scripts/build-sheng-payload.py",
+  "scripts/make-sheng-adt.py",
+  "scripts/prepare-sheng-gpu-lab.py",
+  "scripts/build-gop-legacy-display-27.py",
+]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["scripts/package.sh"]
+procedure = ["配置本地依赖后运行 python3 -B scripts/check-socrates-config.py。"]
+findings = ["采用主仓库的通用 package.sh，单一 iOS 目标通过 board.toml 选择。手动工作流只检查构建计划。"]
+completion = ["准备 Socrates 固件输入，再从干净检出构建。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["准备 Socrates 固件输入，再从干净检出构建。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "scripts/package.sh"
+result = "采用主仓库的通用 package.sh，单一 iOS 目标通过 board.toml 选择。手动工作流只检查构建计划。"
+
+[[area]]
+id = "diagnostics"
+status = "planned"
+components = ["QcomIris"]
+paths = ["package/BootLog.c", "reports/*"]
+inputs = ["Redmi K60 Pro（socrates）板级配置。"]
+configuration = ["package/BootLog.c"]
+procedure = ["按仓库 README 整理板级输入。"]
+findings = ["移除继承的平板测试报告，设备日志留在 Git 之外。",
+  "保留持久日志和诊断源码。"]
+completion = ["核对新镜像的启动号和日志字段。"]
+limits = ["本仓库整理后尚未重新构建或实测。"]
+next_action = ["核对新镜像的启动号和日志字段。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "package/BootLog.c"
+result = "保留持久日志和诊断源码。"
+
+[[area]]
+id = "cellular"
+status = "planned"
+components = []
+paths = ["package/tests/socrates_ipa_qmi_host.c", "dts/socrates.dts", "dts/socrates-mpss-reserved.dtsi", "development/baseband/**", "package/SocratesMpssInventory.inc", "package/SocratesMpssLayout.h", "package/SocratesMpssOwner.inc", "package/QcomRpmh.c", "package/QcomRpmh.h", "package/SocratesMpssPlatform.h", "package/SocratesMpssPlatform.c", "package/SocratesIpaDma.h", "package/SocratesIpaDma.c", "package/SocratesIpaDma.inc", "package/CpuFreqProbe.cpp", "package/tests/socrates_ipa_dma_host.c", "package/SocratesRmtfs.h", "package/SocratesRmtfs.c", "package/tests/socrates_rmtfs_host.c", "package/tests/socrates_mpss_power_host.c", "package/SocratesMpssBoot.c", "package/SocratesMpssBoot.h", "package/tests/socrates_mpss_boot_host.c", "package/SocratesMpssLink.c", "package/SocratesMpssLink.h", "package/SocratesMpssStatus.c", "package/SocratesMpssStatus.h", "package/tests/socrates_mpss_status_host.c", "package/QcomQrtr.c", "package/QcomQrtr.h", "package/tests/socrates_mpss_link_host.c", "package/tests/socrates_mpss_layout_host.c", "package/AdspFirmware.c", "package/ModemSplitLayout.h", "package/tests/modem_split_layout_host.c", "scripts/check-socrates-baseband-inputs.py"]
+inputs = ["Socrates Snapdragon X70 / SM8550，iOS 27.0.1（24A446）。"]
+configuration = ["保留原厂 MPSS、modem DTB、IPA、GSI 和 DSM 内存区域。尚未启用蜂窝驱动。"]
+procedure = ["核对内存交接，接入 QcomSdx70Baseband，并分阶段验证 QMI、SIM、数据和通话。"]
+findings = ["预检核对基带相关的五个 no-map 节点，蜂窝实验代码保留在设备仓库。",
+  "已接入可选的只读固件清点，支持编号头文件或 .mdt 元数据，检查加载段边界和重叠，并记录已有的 MPSS SMEM 状态。目标 MPSS、modem DTB、IPA 和 DSM 范围均已由 GPU 内存池排除。 16K 实际启动 DTB 含五个保留区。补丁在 UEFI 板级内存表显式保留 DSM。DarwinBoot 从最终 EFI 内存图发布保留区，XNU 校验并记录，待实机核对。Socrates MPSS GLINK/QRTR 通过双端主机测试并链接入 16K 内核。启动状态机通过固件布局、SMP2P ready、PAS 顺序和故障清理测试，已接入固件、PAS、SMEM 和 IPCC 内核回调。已接入 RPMh 投票计划和 AOP load-state。DSM 转交与回收接入标准 SCM，主机测试覆盖请求格式。接入 IPA 核心时钟 RPMh IP0 投票与停机清理，已通过主机测试及 arm64e 16 KiB 目标文件编译。RMTFS 共享区按原厂 2.5 MiB 尺寸动态分配，已接入 SCM 共享和停机回收。主机测试和 16 KiB 目标文件编译通过。RMTFS QMI 14 接入 QRTR，在启动时从四个原厂 NV 分区建立内存副本，基带写入仅修改副本。模拟报文测试通过。接入可选 IPA PAS 15 固件加载和 GSI 启用位读取，区分 IPA SMP2P 时钟查询与 setup-ready，补充持久化诊断。接入四个 GSI 通道的 DMA 内存布局和独立 4 KiB 页表准备。主机测试逐页验证，已读取 GSI 通道和事件环占用状态并生成 v5 配置计划，主机测试覆盖资源冲突。CPU 与 IPA 的 SH0、MC0、ACV 由同一 TCS 提交并等待确认，调频回归测试验证带宽下限和撤销。接入 SN3、SN0、SH1、CN0 的 active-only 互连投票，主机测试覆盖 VCD 分组提交和空闲保留值。接入 IPA 双 stream 的 SMMU 上下文安装、故障中断与确认后回收。96 个 SPI 已与原厂 DTS 核对。接入四组 GSI 通道与事件环分配、配置回读和失败清理。主机模拟通过，接入四个 AP IPA 端点的配置回读和逆序恢复，主机模拟和 16 KiB 目标文件编译通过。接入 IPA QSB、Qtime 和资源组，支持现有配置只读校验以及写入失败后的逆序恢复。IPA 本地表的两批初始化命令已接入 DMA 准备和边界验证，已接入 AP 命令通道启动、两批本地表命令提交、完成回执校验与通道清理。主机模拟和 16 KiB 目标文件编译通过。接入 LAN/WAN RX 启动、完成事件验证、缓冲回收与计数，模拟验证两条环回绕。接入 WAN TX 通道、QMAPv5 发送描述符与 WAN 收包解析，主机测试验证队列回绕、背压和截断输入，16 KiB 目标文件编译通过。尚未实机验证 IPA 命令或收发。公开版 X70 协议测试通过。"]
+completion = ["完成 SIM 与网络注册、移动数据、IMS、普通电话拨接和双向通话音频。"]
+limits = ["未在实机启动 Socrates MPSS。RMTFS 需要实机核对 GPT 标签和请求。IPA/GSI 数据面和 iOS 通话集成仍未完成。"]
+next_action = ["核对 UEFI 与 XNU 内存交接和 RMTFS 配合，补齐 IPA/GSI 数据面及 iOS 蜂窝服务。"]
+
+[[area.evidence]]
+kind = "source"
+reference = "development/baseband/README.md"
+result = "记录同板基带保留区和移动数据、通话的独立验收路径。"

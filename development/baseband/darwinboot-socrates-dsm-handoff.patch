@@ -1,0 +1,147 @@
+--- a/DarwinBootPkg/Driver/DarwinBoot.c
++++ b/DarwinBootPkg/Driver/DarwinBoot.c
+@@ -289,7 +289,7 @@
+ 
+ STATIC
+ BOOLEAN
+-AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, UINT64 *WindowFloor, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset)
++AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, UINT64 *WindowFloor, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset, UINTN *ModemDsmOffset)
+ {
+   UINT32 Properties;
+   UINT32 Children;
+@@ -305,6 +305,7 @@
+   UINTN  ExcludedCandidate;
+   UINTN  ExcludedLength;
+   UINTN  InputsCandidate;
++  UINTN  DsmCandidate;
+   CONST UINT8 *Name;
+   UINTN  NameLength;
+ 
+@@ -319,6 +320,7 @@
+   ExcludedCandidate = MAX_UINTN;
+   ExcludedLength = 0;
+   InputsCandidate = MAX_UINTN;
++  DsmCandidate = MAX_UINTN;
+   if ((Depth > 64) || (Size - *Offset < 8)) { return FALSE; }
+   Properties = U32 (Data + *Offset);
+   Children = U32 (Data + *Offset + 4);
+@@ -378,6 +380,11 @@
+           !IsZeroBuffer (Data + *Offset, Length)) { return FALSE; }
+       InputsCandidate = *Offset;
+     }
++    if (AsciiStrCmp ((CONST CHAR8 *)(Data + *Offset - 36), "socrates-mpss-dsm") == 0) {
++      if ((DsmCandidate != MAX_UINTN) || (Length != 16) ||
++          !IsZeroBuffer (Data + *Offset, Length)) { return FALSE; }
++      DsmCandidate = *Offset;
++    }
+     *Offset += Length;
+     if (ALIGN_VALUE (*Offset, 4) > Size) { return FALSE; }
+     *Offset = ALIGN_VALUE (*Offset, 4);
+@@ -420,9 +427,13 @@
+     if ((Path != 1) || (*InputsOffset != MAX_UINTN)) { return FALSE; }
+     *InputsOffset = InputsCandidate;
+   }
++  if (DsmCandidate != MAX_UINTN) {
++    if ((Path != 1) || (*ModemDsmOffset != MAX_UINTN)) { return FALSE; }
++    *ModemDsmOffset = DsmCandidate;
++  }
+   if (Children > (Size - *Offset) / 8) { return FALSE; }
+   for (Index = 0; Index < Children; Index++) {
+-    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, WindowFloor, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset)) { return FALSE; }
++    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, WindowFloor, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset, ModemDsmOffset)) { return FALSE; }
+   }
+   return TRUE;
+ }
+@@ -1013,6 +1024,7 @@
+   UINT64                          Cursor;
+   UINTN                           InputsOffset;
+   UINTN                           OutsideOffset;
++  UINTN                           ModemDsmOffset;
+   UINTN                           OutsideCapacity;
+   UINTN                           OutsideCount;
+   UINT64                          OutsideBytes;
+@@ -1091,10 +1103,11 @@
+   ExcludedOffset = MAX_UINTN;
+   ExcludedCapacity = 0;
+   InputsOffset = MAX_UINTN;
++  ModemDsmOffset = MAX_UINTN;
+   OutsideOffset = MAX_UINTN;
+   OutsideCapacity = 0;
+   if (!FindOutsideTable (Tree, TreeSize, &OutsideOffset, &OutsideCapacity)) { OutsideOffset = MAX_UINTN; }
+-  if (!AdtNode (Tree, TreeSize, &Offset, 0, 3, &RamdiskOffset, &TrustCacheOffset, &AddonOffset, &PolicyOffset, &WindowSize, &WindowFloor, &KeepPacked, &ExcludedOffset, &ExcludedCapacity, &InputsOffset) || (Offset != TreeSize)) { Status = EFI_COMPROMISED_DATA; goto Fail; }
++  if (!AdtNode (Tree, TreeSize, &Offset, 0, 3, &RamdiskOffset, &TrustCacheOffset, &AddonOffset, &PolicyOffset, &WindowSize, &WindowFloor, &KeepPacked, &ExcludedOffset, &ExcludedCapacity, &InputsOffset, &ModemDsmOffset) || (Offset != TreeSize)) { Status = EFI_COMPROMISED_DATA; goto Fail; }
+   if (!AdtWindowConsistent (WindowFloor, ExcludedOffset)) { Status = EFI_COMPROMISED_DATA; goto Fail; }
+   if (KeepPacked && (!RamdiskPacked || (RamdiskOffset == MAX_UINTN))) { Status = EFI_COMPROMISED_DATA; goto Fail; }
+   if (WindowSize == 0) { WindowSize = WINDOW_SIZE; }
+@@ -1449,6 +1462,10 @@
+       DEBUG ((DEBUG_ERROR, "EBS FAIL(DescribeWindow): status=0x%lx attempt=%lu map=0x%lx cap=0x%lx\n", (UINT64)Status, (UINT64)Attempt, (UINT64)MapSize, (UINT64)Capacity));
+       CpuDeadLoop ();
+     }
++    if (ModemDsmOffset != MAX_UINTN) {
++      DarwinSocratesWriteDsm ((UINT8 *)(UINTN)(TreeAddress + ModemDsmOffset),
++                              Map, MapSize, Stride, Address, WindowSize);
++    }
+     Status = gBS->ExitBootServices (mImage, Key);
+     if (!EFI_ERROR (Status)) {
+       if (Excluded == NULL) {
+--- a/DarwinBootPkg/Driver/LoaderInputs.h
++++ b/DarwinBootPkg/Driver/LoaderInputs.h
+@@ -252,6 +252,24 @@
+     if (!Found) { return DARWIN_INPUT_TYPE_NONE; }
+   }
+   return Type;
++}
++
++// Report the Socrates DSM reservation only when the final EFI map covers all
++// of it as reserved and the XNU boot allocation does not cover it.
++STATIC
++VOID
++DarwinSocratesWriteDsm (UINT8 *Record, CONST VOID *Map, UINTN MapSize, UINTN Stride,
++                       UINT64 WindowBase, UINT64 WindowSize)
++{
++  CONST UINT64 Base = 0xd4d00000ULL;
++  CONST UINT64 Size = 0x03300000ULL;
++  BOOLEAN Reserved;
++
++  Reserved = (WindowSize != 0) && (WindowSize <= MAX_UINT64 - WindowBase) &&
++             ((WindowBase + WindowSize <= Base) || (WindowBase >= Base + Size)) &&
++             (DarwinRangeType (Map, MapSize, Stride, Base, Base + Size) == EfiReservedMemoryType);
++  WriteUnaligned64 ((UINT64 *)Record, Reserved ? Base : 0);
++  WriteUnaligned64 ((UINT64 *)(Record + 8), Reserved ? Size : 0);
+ }
+ 
+ // Memory types whose pages a verified input may hand to XNU: the types that are usable anyway, the pool and
+--- a/Test/test-loader-inputs.py
++++ b/Test/test-loader-inputs.py
+@@ -137,6 +137,9 @@
+ int fdt_initrd(const UINT8 *fdt, UINT64 *start, UINT64 *end) { return DarwinFdtInitrd(fdt, start, end); }
+ UINT32 range_type(const void *map, size_t size, size_t stride, UINT64 start, UINT64 end) {
+   return DarwinRangeType(map, size, stride, start, end);
++}
++void socrates_dsm(void *map, size_t size, size_t stride, UINT64 base, UINT64 window, UINT8 *out) {
++  DarwinSocratesWriteDsm(out, map, size, stride, base, window);
+ }
+ // inputs: the two records as base, size, state triples; out: the records as the device tree property holds them.
+ size_t describe(void *map, size_t size, size_t capacity, size_t stride, UINT64 base, UINT64 window, int release,
+@@ -318,6 +321,21 @@
+     assert hob_value(bytes(broken)) is None
+     struct.pack_into('<H', broken, 58, 0x4000)  # a HOB that leaves the list
+     assert hob_value(bytes(broken)) is None
++
++    def dsm(descriptors, base=0xA0000000, window=0x20000000):
++        raw = pack(descriptors)
++        out = ctypes.create_string_buffer(16)
++        lib.socrates_dsm(exact(raw), ctypes.c_size_t(len(raw)), ctypes.c_size_t(STRIDE),
++                         u64(base), u64(window), out)
++        return struct.unpack('<QQ', out.raw)
++
++    base, size = 0xD4D00000, 0x3300000
++    assert dsm([(RESERVED, base, size)]) == (base, size)
++    assert dsm([(RESERVED, base + 0x1000, size - 0x1000), (RESERVED, base, 0x1000)]) == (base, size)
++    assert dsm([(FREE, base, size)]) == (0, 0)
++    assert dsm([(RESERVED, base, size - 0x1000)]) == (0, 0)
++    assert dsm([(RESERVED, base, size)], base - 0x1000, 0x2000) == (0, 0)
++    assert dsm([(RESERVED, base, size)], MAX - 0x1000, 0x2000) == (0, 0)
+ 
+     # --- The first-stage loader's device tree ---
+     def initrd(blob):

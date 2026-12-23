@@ -1,0 +1,23 @@
+name: Socrates package preflight
+
+# The iOS profile and Socrates UEFI are local inputs on the prepared Mac.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: [self-hosted, macOS, socrates]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the iOS 24A446 release plan and both device trees
+        run: |
+          : "${UNIXNU_ROOT:?Set UNIXNU_ROOT on the runner}"
+          : "${UNIXNU_SM8550:?Set UNIXNU_SM8550 on the runner}"
+          : "${UNIXNU_UEFI:?Set UNIXNU_UEFI on the runner}"
+          python3 -B scripts/check-socrates-config.py

@@ -1,0 +1,276 @@
+diff --git a/NativeUfs.cpp b/NativeUfs.cpp
+index f35f6a7..bb3b1b5 100644
+--- a/NativeUfs.cpp
++++ b/NativeUfs.cpp
+@@ -2451,6 +2451,8 @@ extern "C" unsigned native_ufs_store_gpt_check (void)
+ // buffer with the time they waited.
+ static volatile uint64_t gWindowRequests = 0, gWindowBytes = 0, gWindowTicks = 0, gBounceWaits = 0, gBounceWaitTicks = 0;
+ 
++static volatile uint64_t gRootBatches = 0, gRootMultiIssued = 0;
++
+ // One read-only window of the root image as a block device: 512-byte sectors on top of 4096-byte
+ // UFS blocks, so the unchanged dmg disk images (GPT with 512-byte sectors) parse as they do on
+ // the virtio path.
+@@ -2463,10 +2465,12 @@ class NativeUfsBlock : public IOBlockStorageDevice {
+   // own buffer, so no lock is held across the read, the integrity check or the copy (RootWindowRead.h).
+   static constexpr unsigned kBounces = 16;
+   uint8_t *bounces[kBounces] = {};
++  static constexpr uint32_t kWideBytes = kReadPipe * kDataMax;
++  uint32_t wideMask = 0;   // immutable after configure
+   uint32_t bounceFree = 0;
+   IOLock *windowLock = nullptr;   // guards bounceFree
+   bool online = false;
+-  uint8_t *takeBounce ()
++  uint8_t *takeBounce (bool large, uint32_t &capacity)
+   {
+     IOLockLock (windowLock);
+     if (!bounceFree) {
+@@ -2475,7 +2479,10 @@ class NativeUfsBlock : public IOBlockStorageDevice {
+       __atomic_fetch_add (&gBounceWaits, 1, __ATOMIC_RELAXED);
+       __atomic_fetch_add (&gBounceWaitTicks, mach_absolute_time () - t0, __ATOMIC_RELAXED);
+     }
+-    const unsigned k = static_cast<unsigned> (__builtin_ctz (bounceFree));
++    // Never wait for a wide buffer. Small requests take low (ordinary) slots first.
++    const uint32_t preferred = large ? bounceFree & wideMask : 0;
++    const unsigned k = static_cast<unsigned> (__builtin_ctz (preferred ? preferred : bounceFree));
++    capacity = preferred ? kWideBytes : kDataMax;
+     bounceFree &= ~(1U << k);
+     IOLockUnlock (windowLock);
+     return bounces[k];
+@@ -2589,8 +2596,14 @@ bool NativeUfsBlock::configure (const char *name, uint64_t absoluteOffset, uint6
+   bytes = size;
+   windowLock = IOLockAlloc ();
+   if (!windowLock) return false;
++  unsigned rp = 0;
++  const bool pipe = PE_parse_boot_argn ("ufs-rp", &rp, sizeof (rp)) && rp == 1;
+   for (unsigned k = 0; k < kBounces; ++k) {
+-    bounces[k] = static_cast<uint8_t *> (IOMalloc (kDataMax));
++    if (pipe && k >= kBounces - 2) {
++      bounces[k] = static_cast<uint8_t *> (IOMalloc (kWideBytes));
++      if (bounces[k]) wideMask |= 1U << k;
++    }
++    if (!bounces[k]) bounces[k] = static_cast<uint8_t *> (IOMalloc (kDataMax));
+     if (!bounces[k]) {
+       if (!k) return false;
+       break;
+@@ -3028,7 +3041,15 @@ IOReturn NativeUfsBlock::doAsyncReadWrite (IOMemoryDescriptor *buffer, UInt64 bl
+     void unlock () {}
+     IOReturn read (uint64_t lba, uint32_t blocks, void *out) {
+       uint64_t t0 = timerTicks ();
+-      IOReturn r = hostRead4k (0, lba, blocks, out);
++      IOReturn r;
++      if (blocks > kDataMax / 4096) {
++        unsigned issued;
++        r = hostReadRootBatch (lba, blocks, out, issued);
++        __atomic_fetch_add (&gRootBatches, 1, __ATOMIC_RELAXED);
++        if (issued > 1) __atomic_fetch_add (&gRootMultiIssued, 1, __ATOMIC_RELAXED);
++      } else {
++        r = hostRead4k (0, lba, blocks, out);
++      }
+       __atomic_fetch_add (&native_ufs_read_ticks, timerTicks () - t0, __ATOMIC_RELAXED);
+       return r;
+     }
+@@ -3071,8 +3092,9 @@ IOReturn NativeUfsBlock::doAsyncReadWrite (IOMemoryDescriptor *buffer, UInt64 bl
+ #endif
+   };
+   const uint64_t entered = mach_absolute_time ();
+-  uint8_t *bounce = takeBounce ();
+-  UfsWindowResult outcome = ufsReadWindow (operations, absolute, bytes, block, count, bounce);
++  uint32_t capacity;
++  uint8_t *bounce = takeBounce (count > kDataMax / 512, capacity);
++  UfsWindowResult outcome = ufsReadWindow (operations, absolute, bytes, block, count, bounce, capacity);
+   giveBounce (bounce);
+   __atomic_fetch_add (&gWindowRequests, 1, __ATOMIC_RELAXED);
+   __atomic_fetch_add (&gWindowBytes, outcome.done, __ATOMIC_RELAXED);
+@@ -3136,7 +3158,7 @@ extern "C" void native_ufs_stats_text (char *out, size_t size)
+   }
+   snprintf (out, size, "UFS direct=%llu staged=%llu busy=%llu long=%c/%u pauses=%llu/%lluus spins=%llu/%lluus yields=%llu "
+             "done=%llu/%llu/%llu/%llu/%llu old=%llu/%x/%u takers=%u poison=%u/%x/%x irqs=%llu sleeps=%llu wakes=%llu/%lluus "
+-            "max=%lluus timeouts=%llu win=%llu/%lluM/%llums wait=%llu/%llums vb=%llu vt=%llu/%llu/%llu/%llu/%llu/%llu vtc=%llu/%llu coh=%u/%d ah8=%u/%ums/0x%x",
++            "max=%lluus timeouts=%llu win=%llu/%lluM/%llums wait=%llu/%llums rp=%llu/%llu vb=%llu vt=%llu/%llu/%llu/%llu/%llu/%llu vtc=%llu/%llu coh=%u/%d ah8=%u/%ums/0x%x",
+             count (gDirectCommands), count (gStagedCommands), count (gBusyRetries), kind ? static_cast<char> (kind) : '-',
+             __atomic_load_n (&gStoreMaxBlocks, __ATOMIC_RELAXED), count (gWaitPauses), us (count (gWaitPauseTicks)),
+             static_cast<unsigned long long> (spins), us (spinTicks), count (gWaitYields), count (gWaitRange[0]), count (gWaitRange[1]),
+@@ -3145,7 +3167,8 @@ extern "C" void native_ufs_stats_text (char *out, size_t size)
+             gHost.poisoned ? gRootDiagnostic.result : 0U, gHost.poisoned ? gRootDiagnostic.opcode : 0U,
+             count (native_ufs_irqs), count (native_ufs_irq_sleeps), count (gIrqWakes), us (count (gIrqWakeTicks)),
+             us (count (gIrqWakeMaxTicks)), count (gIrqTimeouts), count (gWindowRequests), count (gWindowBytes) >> 20,
+-            us (count (gWindowTicks)) / 1000, count (gBounceWaits), us (count (gBounceWaitTicks)) / 1000, verified,
++            us (count (gWindowTicks)) / 1000, count (gBounceWaits), us (count (gBounceWaitTicks)) / 1000,
++            count (gRootBatches), count (gRootMultiIssued), verified,
+             vtHits, vtMisses, vtReads, vtEvictions, vtWaits, vtFailures, vtPages, vtWiredKiB,
+             gUfsCoherent ? 1U : 0U, static_cast<int> (gUfsCoherentProbed),
+             __atomic_load_n (&gUfsAh8Cap, __ATOMIC_RELAXED),
+@@ -3179,7 +3202,7 @@ void NativeUfsBlock::free ()
+   verifiedReady = false;
+ #endif
+   for (unsigned k = 0; k < kBounces; ++k) {
+-    if (bounces[k]) IOFree (bounces[k], kDataMax);
++    if (bounces[k]) IOFree (bounces[k], (wideMask & (1U << k)) ? kWideBytes : kDataMax);
+     bounces[k] = nullptr;
+   }
+   bounceFree = 0;
+diff --git a/RootCommands.h b/RootCommands.h
+index a415899..8ee1f25 100644
+--- a/RootCommands.h
++++ b/RootCommands.h
+@@ -595,7 +595,7 @@ static bool hostSlotTryTake (UfsSlot *slot, bool *pooled)
+ // that path's retries. Every run is checked before anything is issued.
+ struct UfsReadRun { uint64_t lba; uint32_t blocks; void *dst; };
+ static constexpr unsigned kReadPipe = 4;
+-static IOReturn hostReadRuns (uint8_t lun, const UfsReadRun *runs, unsigned count)
++static IOReturn hostReadRuns (uint8_t lun, const UfsReadRun *runs, unsigned count, unsigned *issued = nullptr)
+ {
+   if (!gHost.ready || (count && !runs)) return kIOReturnBadArgument;
+   for (unsigned i = 0; i < count; ++i) {
+@@ -621,6 +621,7 @@ static IOReturn hostReadRuns (uint8_t lun, const UfsReadRun *runs, unsigned coun
+                                 0, uint8_t (r.blocks >> 8), uint8_t (r.blocks), 0 };
+       if (hostScsiIssue (slot[i], lun, cdb, 10, 2, r.blocks * 4096U, 10000000, &deadline[i], &scsi[i], nullptr, prds,
+                          prds ? r.dst : nullptr) == kIOReturnSuccess) {
++        if (issued) ++*issued;
+         inFlight[i] = true;
+         zeroCopy[i] = prds != 0;
+       } else {
+@@ -645,6 +646,22 @@ static IOReturn hostReadRuns (uint8_t lun, const UfsReadRun *runs, unsigned coun
+   return result;
+ }
+ 
++// Read one contiguous root window. Never round a run beyond the requested blocks.
++// issued counts successful submissions before the first await, not physical queue depth.
++static inline IOReturn hostReadRootBatch (uint64_t lba, uint32_t blocks, void *dst, unsigned &issued)
++{
++  issued = 0;
++  constexpr uint32_t chunk = kDataMax / 4096;
++  if (!dst || !blocks || blocks > chunk * kReadPipe || lba > 0xffffffffULL - (blocks - 1))
++    return kIOReturnBadArgument;
++  if (blocks <= chunk) return hostRead4k (0, lba, blocks, dst);
++  UfsReadRun runs[kReadPipe];
++  unsigned n = 0;
++  for (uint32_t off = 0; off < blocks; off += chunk)
++    runs[n++] = { lba + off, blocks - off < chunk ? blocks - off : chunk, static_cast<uint8_t *> (dst) + off * 4096 };
++  return hostReadRuns (0, runs, n, &issued);
++}
++
+ // ---- Persistent store and log windows ------------------------------------------------------------------------------
+ // The only place this driver writes. At most two windows of 4096-byte LBAs on LUN 0 (the Data store and the diagnostic log),
+ // each opened once by its integration after it has proved that the window lies inside the userdata partition and clear of the
+diff --git a/RootWindowRead.h b/RootWindowRead.h
+index 6e92707..a9dad26 100644
+--- a/RootWindowRead.h
++++ b/RootWindowRead.h
+@@ -18,9 +18,9 @@ template <class Ops> struct UfsWindowGuard {
+ };
+ template <class Ops>
+ static UfsWindowResult ufsReadWindow (Ops &ops, uint64_t absolute, uint64_t bytes,
+-                                     uint64_t block, uint64_t count, uint8_t *bounce)
++                                     uint64_t block, uint64_t count, uint8_t *bounce, uint32_t capacity = kDataMax)
+ {
+-  if (!bounce || !ufsWindowGeometry (absolute, bytes) || !count || block >= bytes / 512 || count > bytes / 512 - block)
++  if (!bounce || capacity < 4096 || (capacity & 4095) || !ufsWindowGeometry (absolute, bytes) || !count || block >= bytes / 512 || count > bytes / 512 - block)
+     return { kIOReturnBadArgument, 0 };
+   UfsWindowGuard<Ops> guard (ops);
+   uint64_t start = absolute + block * 512, remaining = count * 512;
+@@ -28,7 +28,7 @@ static UfsWindowResult ufsReadWindow (Ops &ops, uint64_t absolute, uint64_t byte
+   while (remaining) {
+     uint64_t lba = (start + result.done) / 4096, skip = (start + result.done) % 4096;
+     uint64_t blocks = (skip + remaining + 4095) / 4096;
+-    if (blocks > kDataMax / 4096) blocks = kDataMax / 4096;
++    if (blocks > capacity / 4096) blocks = capacity / 4096;
+     result.status = ops.read (lba, static_cast<uint32_t> (blocks), bounce);
+     if (result.status != kIOReturnSuccess) break;
+     // The window lock protects this same snapshot through verify AND copy.
+diff --git a/SmmuTakeover.h b/SmmuTakeover.h
+index e73cc19..3167ff4 100644
+--- a/SmmuTakeover.h
++++ b/SmmuTakeover.h
+@@ -57,7 +57,8 @@ static UfsSmmuPlan planUfsSmmuBank(uint16_t stream, uint64_t dma, uint64_t bytes
+     bool match = ((smr ^ stream) & 0xffff & ~mask) == 0;
+     bool translates = ((s2cr >> 16) & 3) == 0;
+     bool ourBank = translates && (s2cr & 255) == p.bank;
+-    bool canMove = translates && (s2cr & 255) < banks && (s2cr & 255) + movable >= banks;
++    bool firmwareUfs = stream == 0x60 && smr == 0x80000060U && s2cr == 2;
++    bool canMove = firmwareUfs || (translates && (s2cr & 255) < banks && (s2cr & 255) + movable >= banks);
+     if (match) {
+       ++matches;
+       if (matches > 1 || mask || (!ourBank && !canMove)) {
+diff --git a/tests/RootCommands.cpp b/tests/RootCommands.cpp
+index b11b465..ad2d095 100644
+--- a/tests/RootCommands.cpp
++++ b/tests/RootCommands.cpp
+@@ -286,10 +286,29 @@ int main()
+     for (unsigned k=0;k<3;++k)   // each run came from its own slot's data area: all three were out together
+       assert(std::all_of(runsOut.begin()+k*131072,runsOut.begin()+(k+1)*131072,[k](uint8_t x){return x==uint8_t(0x7b+k);}));
+     assert(ufs_test_free_slots()==kPool);   // every slot given back
++    // Root requests use contiguous destinations, including a partial final run.
++    unsigned issued;
++    std::vector<uint8_t> root(4*kDataMax+1,0x22);
++    for (uint32_t blocks : {1U,32U,33U,64U,97U,128U}) {
++      reset();
++      std::fill(root.begin(),root.end(),0x22);
++      assert(hostReadRootBatch(1,blocks,root.data(),issued)==0);
++      assert(issued==(blocks<=32?0:(blocks+31)/32) && ufs_test_free_slots()==kPool);
++      for (unsigned j=0;j<blocks*4096;++j) assert(root[j]==uint8_t(0x7b+j/kDataMax));
++      assert(root[blocks*4096]==0x22);
++    }
++    reset();
++    const auto previous=writes;
++    assert(hostReadRootBatch(0xffffffffULL,33,root.data(),issued)==kIOReturnBadArgument);
++    assert(hostReadRootBatch(0,129,root.data(),issued)==kIOReturnBadArgument);
++    assert(hostReadRootBatch(0,33,nullptr,issued)==kIOReturnBadArgument && writes==previous);
+     // Only one slot free: the first run takes it, the others do not wait for slots this caller holds and are read on their own.
+     reset(); runsOut.fill(0);
+     std::vector<int> held; while (__builtin_popcount(ufs_test_free_slots())>1) held.push_back(ufs_test_slot_take());
+     const unsigned freeSlot=unsigned(__builtin_ctz(ufs_test_free_slots()));
++    assert(hostReadRootBatch(11,128,root.data(),issued)==0 && issued==1);
++    assert(std::all_of(root.begin(),root.end()-1,[freeSlot](uint8_t x){return x==uint8_t(0x7b+freeSlot);}));
++    puts("PASS: root 1/32/33/64/97/128 blocks, four slots, single-slot fallback, overflow, destination bounds");
+     assert(ufs_test_read_runs(0,runs,3)==0);
+     assert(std::all_of(runsOut.begin(),runsOut.end(),[freeSlot](uint8_t x){return x==uint8_t(0x7b+freeSlot);}));
+     for (int h: held) ufs_test_slot_give(unsigned(h));
+diff --git a/tests/RootWindowRead.cpp b/tests/RootWindowRead.cpp
+index 22a67ac..36c259b 100644
+--- a/tests/RootWindowRead.cpp
++++ b/tests/RootWindowRead.cpp
+@@ -22,7 +22,7 @@ struct Ops {
+   Shared &shared;
+   std::vector<uint8_t> disk, output;
+   bool held=false, parked=false;
+-  unsigned reads=0, copies=0, checks=0, badRead=0, badVerify=0;
++  unsigned limit=32, reads=0, copies=0, checks=0, badRead=0, badVerify=0;
+   uint64_t shortCopy=UINT64_MAX;
+   Ops(Shared &s, unsigned blocks=70) : shared(s), disk(blocks*4096), output(disk.size(),0xa5) {
+     for (size_t i=0;i<disk.size();++i) disk[i]=uint8_t(i*17+i/4096);
+@@ -33,7 +33,7 @@ struct Ops {
+   }
+   void unlock() { assert(held); held=false; shared.window.unlock(); }
+   IOReturn read(uint64_t lba,uint32_t blocks,void *out) {
+-    assert(held && blocks<=32); ++reads;
++    assert(held && blocks<=limit); ++reads;
+     if(reads==badRead) return kIOReturnIOError;
+     assert(lba*4096+blocks*4096<=disk.size());
+     memcpy(out,disk.data()+lba*4096,blocks*4096); return 0;
+@@ -80,6 +80,24 @@ int main() {
+   { Ops o(s); for(auto count:{0ULL,UINT64_MAX}) {
+       auto r=ufsReadWindow(o,0,o.disk.size(),0,count,s.bounce); assert(r.status==1 && !o.reads); }
+     auto r=ufsReadWindow(o,0,o.disk.size(),o.disk.size()/512,1,s.bounce); assert(r.status==1 && !o.reads); }
++  { std::vector<uint8_t> wide(4*kDataMax);
++    for(unsigned skip=0;skip<8;++skip) {
++      Ops o(s,132); o.limit=128;
++      auto r=ufsReadWindow(o,0,o.disk.size()-512,skip,1048-skip,wide.data(),4*kDataMax);
++      assert(!r.status && r.done==(1048-skip)*512 && o.reads==2 && o.checks==131);
++      assert(!memcmp(o.output.data(),o.disk.data()+skip*512,r.done));
++    }
++    Ops o(s,132); o.limit=128; o.badVerify=98;
++    auto r=ufsReadWindow(o,0,o.disk.size(),0,1024,wide.data(),4*kDataMax);
++    assert(r.status==3 && !r.done && !o.copies && !o.held);
++    Ops late(s,132); late.limit=128; late.badRead=2;
++    r=ufsReadWindow(late,0,late.disk.size(),0,1032,wide.data(),4*kDataMax);
++    assert(r.status==2 && r.done==4*kDataMax && late.copies==1 && !late.held);
++    for(unsigned size : {0U,2048U,4097U}) {
++      r=ufsReadWindow(late,0,late.disk.size(),0,1,wide.data(),size);
++      assert(r.status==1 && !r.done);
++    }
++  }
+   // First reader pauses inside verification until a second request has tried
+   // to acquire the SAME window lock. Both must retain their own read snapshot.
+   s.attempts=0; s.concurrent=true;

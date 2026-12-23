@@ -1,0 +1,133 @@
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -469,6 +469,33 @@
+ 	return aidr_el1_value & feature_bit;
+ }
+ 
++// Socrates, SM8550 only. The platform selects this once before clock init.
++// Use the standard Mach time traps for scaled clocks. Do not modify user code.
++uint32_t ml_timebase_scale_num = 1, ml_timebase_scale_den = 1;
++
++static inline bool
++socrates_24m(void)
++{
++	return ml_timebase_scale_num == 5 && ml_timebase_scale_den == 4;
++}
++
++static inline uint64_t
++socrates_mach_ticks(uint64_t raw)
++{
++	return socrates_24m() ? raw + (raw >> 2) : raw;
++}
++
++static inline uint32_t
++socrates_timer_ticks(uint32_t mach)
++{
++	// Round up when programming the physical timer, never expire early.
++	if (!socrates_24m()) {
++		return mach;
++	}
++	uint64_t ticks = ((uint64_t)mach * 4 + 4) / 5;
++	return ticks > 0x7fffffffu ? 0x7fffffffu : (uint32_t)ticks;
++}
++
+ /*
+  * user_cont_hwclock_allowed()
+  *
+@@ -478,6 +505,9 @@
+ boolean_t
+ user_cont_hwclock_allowed(void)
+ {
++	if (socrates_24m()) {
++		return FALSE;
++	}
+ #if HAS_CONTINUOUS_HWCLOCK
+ 	return TRUE;
+ #else
+@@ -499,6 +529,9 @@
+ uint8_t
+ user_timebase_type(void)
+ {
++	if (socrates_24m()) {
++		return USER_TIMEBASE_NONE;
++	}
+ #if HAS_ACNTVCT
+ 	return USER_TIMEBASE_NOSPEC_APPLE;
+ #elif HAS_APPLE_GENERIC_TIMER
+@@ -2475,6 +2508,7 @@
+ 
+ 	assert(ml_get_interrupts_enabled() == FALSE);
+ 	cdp->cpu_decrementer = dec_value;
++	dec_value = socrates_timer_ticks(dec_value);
+ 
+ 	if (cdp->cpu_set_decrementer_func) {
+ 		cdp->cpu_set_decrementer_func(dec_value);
+@@ -2490,7 +2524,7 @@
+ static inline uint64_t
+ speculative_timebase(void)
+ {
+-	return __builtin_arm_rsr64(KERNEL_CNTVCT_EL0);
++	return socrates_mach_ticks(__builtin_arm_rsr64(KERNEL_CNTVCT_EL0));
+ }
+ 
+ /**
+@@ -2502,7 +2536,7 @@
+ nonspeculative_timebase(void)
+ {
+ #if   __ARM_ARCH_8_6__
+-	return __builtin_arm_rsr64(KERNEL_CNTVCTSS_EL0);
++	return socrates_mach_ticks(__builtin_arm_rsr64(KERNEL_CNTVCTSS_EL0));
+ #else
+ 	// ISB required by ARMV7C.b section B8.1.2 & ARMv8 section D6.1.2
+ 	// "Reads of CNT[PV]CT[_EL0] can occur speculatively and out of order relative
+@@ -2619,6 +2653,10 @@
+ 		assert(wide_val == (uint64_t)dec);
+ 	}
+ 
++	if (socrates_24m() && (int32_t)dec > 0) {
++		uint64_t remaining = socrates_mach_ticks(dec);
++		return remaining > 0x7fffffffu ? 0x7fffffffu : (uint32_t)remaining;
++	}
+ 	return dec;
+ }
+ 
+@@ -2685,7 +2723,8 @@
+ 	 * If the SOC supports it (and it isn't broken), enable
+ 	 * EL0 access to the timebase registers.
+ 	 */
+-	if (user_timebase_type() != USER_TIMEBASE_NONE) {
++	// Raw CNTVCT readers still need access to the unscaled architectural counter.
++	if (socrates_24m() || user_timebase_type() != USER_TIMEBASE_NONE) {
+ 		cntkctl |= (CNTKCTL_EL1_PL0PCTEN | CNTKCTL_EL1_PL0VCTEN);
+ 	}
+ 
+--- a/pexpert/arm/pe_identify_machine.c
++++ b/pexpert/arm/pe_identify_machine.c
+@@ -13,6 +13,8 @@
+ #include <kern/clock.h>
+ #include <kern/locks.h>
+ 
++extern uint32_t ml_timebase_scale_num, ml_timebase_scale_den;
++
+ /* Local declarations */
+ void pe_identify_machine(boot_args * bootArgs);
+ 
+@@ -77,6 +79,18 @@
+ 				gPEClockFrequencyInfo.timebase_frequency_hz = *(uint64_t const *)value;
+ 			} else {
+ 				gPEClockFrequencyInfo.timebase_frequency_hz = *(uint32_t const *)value;
++			}
++		}
++		// Keep raw hardware rates in the device tree and peripherals. Export
++		// a 24 MHz Mach clock only on this board's 19.2 MHz timer.
++		if (gPEClockFrequencyInfo.timebase_frequency_hz == 19200000u &&
++		    __builtin_arm_rsr64("CNTFRQ_EL0") == 19200000u) {
++			uint32_t target = 24000000u;
++			(void)PE_parse_boot_argn("timebase-hz", &target, sizeof(target));
++			if (target == 24000000u) {
++				ml_timebase_scale_den = 4;
++				ml_timebase_scale_num = 5;
++				gPEClockFrequencyInfo.timebase_frequency_hz = target;
+ 			}
+ 		}
+ 		gPEClockFrequencyInfo.dec_clock_rate_hz = gPEClockFrequencyInfo.timebase_frequency_hz;

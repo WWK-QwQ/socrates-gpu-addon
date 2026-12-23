@@ -1,0 +1,74 @@
+Shrink 16K __DATA_CONST by 208 KiB so native __DATA_CONST + __LASTDATA_CONST fits
+below retained com.apple.driver.AppleARMPlatform (0xfffffff007ef3578) on iPhone17,2 (d94ap):
+- Replace the 160 KiB sparse [kIOUserServerMethodRegisterClass=0x1000] dispatchArray in
+  iokit/Kernel/IOUserServer.cpp with a switch (matching work-26).
+- On 16 KiB pages, each L2 table covers 64 GiB, so 5 bootstrap pages (80 KiB: 2 L1 roots +
+  3 L2 tables) is ample instead of 8 pages (128 KiB), saving 48 KiB.
+
+--- a/iokit/Kernel/IOUserServer.cpp
++++ b/iokit/Kernel/IOUserServer.cpp
+@@ -4555,28 +4555,33 @@ IOUserServer::setRootQueue(IODataQueueDispatchSource * queue)
+ IOReturn
+ IOUserServer::externalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque * args)
+ {
+-	static const IOExternalMethodDispatch2022 dispatchArray[] = {
+-		[kIOUserServerMethodRegisterClass] = {
+-			.function                 = &IOUserServer::externalMethodRegisterClass,
+-			.checkScalarInputCount    = 0,
+-			.checkStructureInputSize  = kIOUCVariableStructureSize,
+-			.checkScalarOutputCount   = 2,
+-			.checkStructureOutputSize = 0,
+-			.allowAsync               = false,
+-			.checkEntitlement         = NULL,
+-		},
+-		[kIOUserServerMethodStart] = {
+-			.function                 = &IOUserServer::externalMethodStart,
+-			.checkScalarInputCount    = 1,
+-			.checkStructureInputSize  = 0,
+-			.checkScalarOutputCount   = 1,
+-			.checkStructureOutputSize = 0,
+-			.allowAsync               = false,
+-			.checkEntitlement         = NULL,
+-		},
++	static const IOExternalMethodDispatch2022 registerClassDispatch = {
++		.function                 = &IOUserServer::externalMethodRegisterClass,
++		.checkScalarInputCount    = 0,
++		.checkStructureInputSize  = kIOUCVariableStructureSize,
++		.checkScalarOutputCount   = 2,
++		.checkStructureOutputSize = 0,
++		.allowAsync               = false,
++		.checkEntitlement         = NULL,
++	};
++	static const IOExternalMethodDispatch2022 startDispatch = {
++		.function                 = &IOUserServer::externalMethodStart,
++		.checkScalarInputCount    = 1,
++		.checkStructureInputSize  = 0,
++		.checkScalarOutputCount   = 1,
++		.checkStructureOutputSize = 0,
++		.allowAsync               = false,
++		.checkEntitlement         = NULL,
+ 	};
+ 
+-	return dispatchExternalMethod(selector, args, dispatchArray, sizeof(dispatchArray) / sizeof(dispatchArray[0]), this, NULL);
++	switch (selector) {
++	case kIOUserServerMethodRegisterClass:
++		return dispatchExternalMethod(0, args, &registerClassDispatch, 1, this, NULL);
++	case kIOUserServerMethodStart:
++		return dispatchExternalMethod(0, args, &startDispatch, 1, this, NULL);
++	default:
++		return kIOReturnBadArgument;
++	}
+ }
+ 
+ IOReturn
+--- a/osfmk/arm/pmap/pmap.h
++++ b/osfmk/arm/pmap/pmap.h
+@@ -120,6 +120,8 @@
+  * matching ARM_LARGE_MEMORY so optional 4K builds support >7 GiB RAM windows).
+  */
+ #define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 34)
++#elif defined(XNU_ARM64_16K_PAGES) && XNU_ARM64_16K_PAGES
++#define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 5)
+ #else /* defined(ARM_LARGE_MEMORY) */
+ #define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 8)
+ #endif /* defined(ARM_LARGE_MEMORY) */

@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Socrates stock DT reg values. The MPSS node's stock unit address is stale.
+/ {
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+
+        mpss_reserved: modem@8a800000 {
+            reg = <0 0x8a800000 0 0x10800000>;
+            no-map;
+        };
+        mpss_dtb_reserved: modem-dtb@9b000000 {
+            reg = <0 0x9b000000 0 0x80000>;
+            no-map;
+        };
+        mpss_ipa_fw_reserved: ipa-firmware@9b080000 {
+            reg = <0 0x9b080000 0 0x10000>;
+            no-map;
+        };
+        mpss_ipa_gsi_reserved: ipa-gsi@9b090000 {
+            reg = <0 0x9b090000 0 0xa000>;
+            no-map;
+        };
+        mpss_dsm_reserved: modem-dsm@d4d00000 {
+            reg = <0 0xd4d00000 0 0x3300000>;
+            no-map;
+        };
+    };
+};

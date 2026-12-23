@@ -1,0 +1,33 @@
+From: Socrates Port <socrates@unixnu.local>
+Subject: [PATCH] socrates: mount /private/var/ngpu/light overlays when backlight=1
+
+Mounts /private/var/ngpu/light/lib over /usr/lib (providing UniXNUBacklight.dylib)
+and /private/var/ngpu/light/libexec over /usr/libexec (providing patched backboardd)
+when boot-arg backlight=1 is set on iOS 27.0.1 (16 KiB).
+
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8995,6 +8995,23 @@
+ 				printf("[ios-auth-compat] bin mount stage=%d status=%d\n", auth_bin_stage, auth_bin_status);
+ 			}
+ 		}
++		uint32_t enable_light = 0;
++		PE_parse_boot_argn("backlight", &enable_light, sizeof(enable_light));
++		if (enable_light == 1) {
++			static const char light_lib_src[] = "/private/var/ngpu/light/lib", light_lib_pt[] = "/usr/lib";
++			static const char light_bin_src[] = "/private/var/ngpu/light/libexec", light_bin_pt[] = "/usr/libexec";
++			static volatile int light_lib_stage, light_lib_status, light_bin_stage, light_bin_status;
++			native_gpu_addon_mount(p, scratch, 0x600, light_lib_src, sizeof(light_lib_src),
++			    light_lib_pt, sizeof(light_lib_pt), "/usr/lib/dyld",
++			    "/usr/lib/UniXNUBacklight.dylib", &light_lib_stage, &light_lib_status);
++			if (light_lib_stage == 5 && light_lib_status == 0) {
++				native_gpu_addon_mount(p, scratch, 0x600, light_bin_src, sizeof(light_bin_src),
++				    light_bin_pt, sizeof(light_bin_pt), "/usr/libexec/launchd_cache_loader",
++				    "/usr/libexec/unixnu-light.ready", &light_bin_stage, &light_bin_status);
++			}
++			printf("[socrates-light] lib=%d/%d bin=%d/%d\n",
++			    light_lib_stage, light_lib_status, light_bin_stage, light_bin_status);
++		}
+ 	}
+ #endif
+ 	return 0;

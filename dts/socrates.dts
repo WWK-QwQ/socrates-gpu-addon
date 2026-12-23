@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Xiaomi Redmi K60 Pro (socrates, SM8550 "kalama") board hardware.
+//
+// Only the board layer lives here. The SM8550 controllers and CPU topology come from
+// UniXNU-sm8550-common's sm8550.dtsi, reused from the sheng port. The values below are from
+// the stock socrates DTBO (entry 51, msm-id 0x207/0x218) merged over the kalama base; see
+// README.md and porting.toml for the source and the open measurements.
+/dts-v1/;
+/include/ "sm8550.dtsi"
+
+/ {
+    model = "Xiaomi Redmi K60 Pro";
+    compatible = "xiaomi,socrates", "qcom,sm8550";
+
+    // Export the WCN7850 radios before launchd evaluates wifid/bluetoothd device-tree conditions.
+    // WifiProbe owns PCIe0 and BluetoothProbe owns UART14 (GPIOs 76-79, BT_EN 81, SW_CTRL 82).
+    wlan {
+        compatible = "qcom,wcn7850";
+        unixnu,adt-name = "wlan";
+        status = "okay";
+    };
+
+    bluetooth {
+        device_type = "bluetooth";
+        compatible = "qcom,wcn7850-bt";
+        unixnu,adt-name = "bluetooth";
+        transport-encoding = <1>;
+        transport-speed = <3200000>;
+        status = "okay";
+    };
+
+    // Boot window at the base of DRAM, as sheng. The ADT handoff and the bootstrap translation
+    // table both take one contiguous run, and DarwinBoot adds the 45 MiB prelink gap above it;
+    // [payload] owned_memory_size is what the firmware actually owns.
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0 0x80000000 0 0x80000000>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+
+        // The stock socrates DTBO declares cont_splash_region at 0xB8000000 + 0x2B00000.
+        // ABL keeps scanning it out and the firmware publishes GOP on the same buffer, so
+        // the appended boot DTB and the XNU ADT must both reserve it.
+        splash_region: framebuffer@b8000000 {
+            label = "cont_splash_region";
+            reg = <0 0xb8000000 0 0x2b00000>;
+            no-map;
+        };
+    };
+};
+
+// UFS controller and PHY are the same SM8550 instances sheng uses. The driver matches
+// "qcom,sm8550-ufshc" from the SoC DTSI; no board register override is needed.
+&ufs { status = "okay"; };
+&ufsphy { status = "okay"; };
+
+// CPU selection: the stock K60 Pro uses all eight cores. sheng disables cpu1/cpu2 for its
+// tablet firmware; socrates does not, so no CPU is disabled here. Verify per-CPU bring-up
+// before changing this.
+
+// The AMP scheduler requires a type for every CPU, including the boot CPU.
+// Cortex-A510 cores are efficiency cores. A715, A710 and X3 are performance cores.
+&cpu0 { unixnu,cluster-type = "E"; };
+&cpu1 { unixnu,cluster-type = "E"; };
+&cpu2 { unixnu,cluster-type = "E"; };
+&cpu3 { unixnu,cluster-type = "P"; };
+&cpu4 { unixnu,cluster-type = "P"; };
+&cpu5 { unixnu,cluster-type = "P"; };
+&cpu6 { unixnu,cluster-type = "P"; };
+&cpu7 { unixnu,cluster-type = "P"; };
+
+// Keep the stock modem carveouts available to the Socrates build.
+// ABL receives a separate device tree staged from the Socrates UEFI checkout.
+/include/ "socrates-mpss-reserved.dtsi"
