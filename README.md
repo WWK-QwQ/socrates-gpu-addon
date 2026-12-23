@@ -19,7 +19,7 @@ Hardware observations below come from local development builds. The public sourc
 | Touch | ✅ Tested | Goodix touchscreen. |
 | USB-C | ✅ Tested | USB 2.0 device connection to a Mac. Reconnection from the public build and USB host mode remain unverified. |
 | Wi-Fi | 🟡 Partial | Manual association works. Automatic reconnect remains unresolved. |
-| Bluetooth | 🧪 Pending retest | Board integration and runtime inputs are in place. |
+| Bluetooth | ✅ Tested | Bluetooth works on the development build. |
 | Audio and microphone | ✅ Tested | Speaker playback and microphone recording on E16G. |
 | Haptics | 🟡 Partial | The shutdown menu vibrates. Home Screen long presses and ordinary switches did not produce perceptible feedback. |
 | Ambient light | 🧪 Pending | Hardware validation is pending. |

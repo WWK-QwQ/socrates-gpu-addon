@@ -212,7 +212,7 @@ inputs = ["Redmi K60 Pro（socrates）WCN7850 Wi-Fi 7 电源轨与 PCIe0 PHY 配
 configuration = ["wifi=5 wifi-aj=0，PMIC reg 0x45=3，kRails 电压（smpg5=1000/smpg2=980/smpg4=1350/smpg6=1900 mV）及 PCIe0 PHY 电源轨（ldoe1=880/ldoe3=1200/ldof3=912 mV）。"]
 procedure = ["按仓库 README 整理板级输入，保留 WCN7850 电源轨与 PCIe0 PHY 适配。"]
 findings = ["USB 编译和源码哈希记录统一使用 package/QcomDwc3.cpp。复用 ABL 留下的 SID 0x40 映射并选择 USB 2.0 UTMI。共享子模块提供 PHY 和 UCSI 头文件，构建记录跟随实际的 iPhone USB ABI 文件。",
-  "蓝牙检查改用 Socrates 设备树和独立的旧版种子记录。Wi-Fi 事件测试改用主仓库共享补丁。",
+  "日常开发版已确认蓝牙可用。蓝牙检查使用 Socrates 设备树和独立的旧版种子记录。Wi-Fi 事件测试使用主仓库共享补丁。",
   "工作区实机已可正常开启 Wi-Fi 并扫描到周围网络；本仓库整理后尚未重新构建验证关联与吞吐。"]
 completion = ["从本仓库干净构建并分别验证 Wi-Fi 连接与蓝牙。"]
 limits = ["本仓库整理后尚未重新构建或实测。"]
