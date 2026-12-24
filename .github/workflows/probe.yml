@@ -3,11 +3,15 @@ on:
   workflow_dispatch:
 jobs:
   probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, macos-15-intel, macos-14, macos-13, macos-26-intel, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26-intel
     timeout-minutes: 10
     steps:
-      - run: sw_vers; uname -m; xcodebuild -version; ls /Applications | grep Xcode
+      - run: |
+          set -x
+          uname -m
+          which llvm-as llvm-objcopy lld rustc cargo ninja cmake dtc glslangValidator glslc spirv-val bison mformat mcopy 2>&1 | head -30
+          xcrun --find llvm-as 2>&1
+          ls /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin | grep -i "llvm\|ld" | head -20
+          brew list --versions llvm lld dtc bison cmake ninja rustup 2>&1 | head
+          brew --prefix
+          ls /usr/local/opt 2>/dev/null | head
