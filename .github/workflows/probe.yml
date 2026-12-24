@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
 jobs:
   probe:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-14, macos-13, macos-26-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
-      - run: sw_vers; uname -m; xcodebuild -version
+      - run: sw_vers; uname -m; xcodebuild -version; ls /Applications | grep Xcode
