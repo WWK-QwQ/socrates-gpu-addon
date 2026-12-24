@@ -104,14 +104,16 @@ jobs:
       - name: Install tools
         run: |
           brew install dtc llvm lld cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef zstd
+          BREW_PREFIX=$(brew --prefix)
+          echo "brew prefix: $BREW_PREFIX"
           {
             echo "$HOME/.cargo/bin"
-            echo "/opt/homebrew/opt/llvm/bin"
-            echo "/opt/homebrew/opt/lld/bin"
-            echo "/opt/homebrew/opt/bison/bin"
+            echo "$BREW_PREFIX/opt/llvm/bin"
+            echo "$BREW_PREFIX/opt/lld/bin"
+            echo "$BREW_PREFIX/opt/bison/bin"
           } >> "$GITHUB_PATH"
           rustup toolchain install 1.98.0 --profile minimal --component rust-src --target aarch64-apple-ios
-          export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/bison/bin:$PATH"
+          export PATH="$HOME/.cargo/bin:$BREW_PREFIX/opt/llvm/bin:$BREW_PREFIX/opt/bison/bin:$PATH"
           # Fail fast, naming the tool, before the long build.
           ok=1
           for t in clang xcodebuild make git ninja cmake dtc mformat mcopy rustc cargo xcrun \
@@ -119,7 +121,7 @@ jobs:
             command -v "$t" >/dev/null || { echo "missing tool: $t"; ok=0; }
           done
           for t in llvm-as llvm-objcopy; do
-            [ -f "/opt/homebrew/opt/llvm/bin/$t" ] || { echo "missing tool: $t"; ok=0; }
+            [ -f "$BREW_PREFIX/opt/llvm/bin/$t" ] || { echo "missing tool: $t"; ok=0; }
           done
           xcrun --sdk iphoneos --show-sdk-path || ok=0
           xcodebuild -version || ok=0
