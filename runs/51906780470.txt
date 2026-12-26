@@ -1,0 +1,1518 @@
+run 51906780470 attempt 1 on 2026-12-26T06:21:52Z
+--- images
+UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/payload:
+total 8
+drwxr-xr-x   3 runner  staff   96 Dec 26 06:08 .
+drwxr-xr-x  10 runner  staff  320 Dec 26 06:15 ..
+-rw-r--r--   1 runner  staff   43 Dec 26 06:08 .build-pending
+-rw-r--r--  1 runner  staff  1163392 Dec 26 05:51 UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/data.dbr
+-rw-r--r--  1 runner  staff  75104256 Dec 26 05:48 UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/socrates-root/OS.vroot
+-rw-r--r--  1 runner  staff  47005696 Dec 26 05:49 UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/socrates-root/SystemOS.vroot
+--- policies
+device/scripts/policies/ios-27.0.1-24A446/OS/:
+total 24
+drwxr-xr-x  5 runner  staff  160 Dec 26 05:48 .
+drwxr-xr-x  4 runner  staff  128 Dec 26 05:49 ..
+-rw-r--r--  1 runner  staff  544 Dec 26 05:48 manifest.header.bin
+-rw-r--r--  1 runner  staff  395 Dec 26 05:48 trusted-key.bin
+-rw-r--r--  1 runner  staff  512 Dec 26 05:48 verification.json
+
+device/scripts/policies/ios-27.0.1-24A446/SystemOS/:
+total 24
+drwxr-xr-x  5 runner  staff  160 Dec 26 05:49 .
+drwxr-xr-x  4 runner  staff  128 Dec 26 05:49 ..
+-rw-r--r--  1 runner  staff  544 Dec 26 05:49 manifest.header.bin
+-rw-r--r--  1 runner  staff  395 Dec 26 05:49 trusted-key.bin
+-rw-r--r--  1 runner  staff  512 Dec 26 05:49 verification.json
+--- log files
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-01-stage-aston-root-policies.log
+staged ios-27.0.1-24A446 as build/verified-root-24A446
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-02-build-corecrypto-14.log
+529 kernel C sources; 0 failures
+Internal unregistered provider archive: libcorecrypto_kernel_noasm.a
+External names absent from kernel: []
+Globals shared with kernel: 64; initialization and intact selftests are still required
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-03-build-corecrypto-14.log
+529 kernel C sources; 0 failures
+Internal unregistered provider archive: libcorecrypto_kernel_noasm-namespaced.a
+External names absent from kernel: []
+Globals shared with kernel: 0; initialization and intact selftests are still required
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-06-build-libpthread-kernel.log
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/libpthread-work'...
+Matching libpthread: 3 real C sources + bootstrap, ARM64/iOS 17 audit, no unavailable kernel names
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-08-prepare-socrates-ufs.log
+Socrates ShengUfs d9cdb02ce0f9a601224612cbbc791dc71c101801, patch SHA-256 0c23a99620d4ef2dc745caaead201a2cf6a22a67ca29afb81e969cf7429126c9: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/socrates-ufs/d9cdb02ce0f9-0c23a99620d4ef2dc745caaead201a2cf6a22a67ca29afb81e969cf7429126c9-43fb847dfa4f
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/sheng-source-storage/libShengSourceStorage.a
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-10-fetch-sheng-dts.log
+Compiled sheng.dtb from 39 source files at 42f3b40c702abbc37c3a04c95af008cd283aeaf3
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-11-fetch-adreno-inputs.log
+PASS: 28 exact source/firmware inputs, 1211915 bytes; no GPU execution/authenticity claim
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-12-prepare-sheng-gmu.log
+PASS: pinned enabled A740 identity, GPU/GMU/SMMU resources, exact stream bindings and ZAP reservation; source evidence only
+PASS: exact pinned GMU register units, named DT windows, A740 RSC/PDC sequence and full-image hash policy; source evidence only
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-13-prepare-sheng-gpu-smmu.log
+PASS: pinned enabled A740 identity, GPU/GMU/SMMU resources, exact stream bindings and ZAP reservation; source evidence only
+PASS: pinned GPU/GMU bank policy and exact SMMU/stream DT binding (source only)
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-14-prepare-sheng-gmu-votes.log
+PASS: pinned enabled A740 identity, GPU/GMU/SMMU resources, exact stream bindings and ZAP reservation; source evidence only
+PASS: pinned enabled OPPs, deduplicated bandwidths, ACD and A740 BCM policy; actual command-db remains a required input
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-16-build-adreno740-kits.log
+ranlib: warning: static library will have mixture of arm64e ABIs
+PASS: 45 kit objects archived with all eight required definitions present
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-17-stage-aston-accelerator-abi.log
+iPad17,3: UniXNU's scripts/data record applies
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-18-build-adreno740-accelerator.log
+ranlib: warning: static library will have mixture of arm64e ABIs
+ranlib: warning: static library will have mixture of arm64e ABIs
+PASS: staged AGXAccelerator builds against the audited original IOAcceleratorES imports
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-20-build-gop-legacy-display-27.log
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:233:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  233 |         at+=snprintf(out+at,cap-at,"W%u t=%llu.%03llus +%llums offer=%lldms done=%lldms\n",e.number,(unsigned long long)(e.submitted/1000000),
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  234 |             (unsigned long long)((e.submitted/1000)%1000),(unsigned long long)((e.submitted-previous)/1000),
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  235 |             e.offered?(long long)((e.offered-e.submitted)/1000):-1LL,e.done?(long long)((e.done-e.submitted)/1000):-1LL);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:417:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  417 |     unsigned at=snprintf(out,cap,"d+5808:");
+      |              ~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:418:88: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  418 |     for(unsigned o=5808;o<5872 && at+16<cap;o+=4){uint32_t v;memcpy(&v,object+o,4);at+=snprintf(out+at,cap-at," %x",v);}
+      |                                                                                      ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:425:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  425 |         at+=snprintf(out+at,cap-at,"C%u pid=%d calls=%u fails=%u regs=%u",c,s.pid,s.calls,s.fails,s.regs);
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:427:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  427 |             at+=snprintf(out+at,cap-at," reg(t%u,p%llx,r%x)=%x",s.reg[r].type,(unsigned long long)s.reg[r].port,s.reg[r].ref,s.reg[r].status);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:428:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  428 |         at+=snprintf(out+at,cap-at,"\n");
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:430:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  430 |             at+=snprintf(out+at,cap-at,"  sel6 args %llx %llx %llx: %u calls %u fails last %x\n",(unsigned long long)s.sel6_seen[k][0],(unsigned long long)s.sel6_seen[k][1],(unsigned long long)s.sel6_seen[k][2],s.sel6_calls[k],s.sel6_fails[k],s.sel6_status[k]);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:432:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  432 |             at+=snprintf(out+at,cap-at,"  s6#%u %x %x %x -> %x [5820]=%x [5824]=%x\n",k,s.seq[k].a,s.seq[k].b,s.seq[k].c,s.seq[k].status,s.seq[k].done,s.seq[k].presented);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:436:23: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  436 |             if(!n)at+=snprintf(out+at,cap-at,"  sel");
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:437:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  437 |             at+=snprintf(out+at,cap-at," %u:%u/%u/%x",sel,s.selector_calls[sel],s.selector_fails[sel],s.selector_status[sel]);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:438:29: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  438 |             if(++n%6==0)at+=snprintf(out+at,cap-at,"\n  sel");
+      |                           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:440:18: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  440 |         if(n)at+=snprintf(out+at,cap-at,"\n");
+      |                ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:668:65: warning: implicit conversion changes signedness: 'int' to 'unsigned long' [-Wsign-conversion]
+  668 |                         at += snprintf(line + at, sizeof line - at, " %s(%s,%u,%c)", service->getName(), service->getMetaClass()->getClassName(),
+      |                                                               ~ ^~
+13 warnings generated.
+In file included from /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/KeyStoreProbe.cpp:13:
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/drivers/AppleKeyStoreState/NativeKeyStoreIdentityFile.h:79:30: warning: implicit conversion loses integer precision: 'uint64_t' (aka 'unsigned long long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32]
+   79 |     attrs.nlink = attributes.va_nlink;
+      |                 ~ ~~~~~~~~~~~^~~~~~~~
+1 warning generated.
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py", line 259, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py", line 127, in main
+    firmware = Path(args.touch_firmware) if args.touch_firmware else next(
+                                                                     ~~~~^
+        candidate for candidate in (device / '.cache/firmware/novatek/novatek_nt36532_n81a_fw_csot.bin',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    device / 'firmware/novatek/novatek_nt36532_n81a_fw_csot.bin')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        if candidate.is_file())
+        ^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py", line 91, in main
+    subprocess.run(command, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py'), '--tree', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree'), '--device', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/socrates-ufs/d9cdb02ce0f9-0c23a99620d4ef2dc745caaead201a2cf6a22a67ca29afb81e969cf7429126c9-43fb847dfa4f'), '--profile', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/profiles/os/ios-27.0.1-24A446/profile.toml')]' returned non-zero exit status 1.
+NativeLegacyDisplay: -Werror build and arm64e-apple-ios27.0 object audit passed
+AppleKeyStoreState: -Werror build and arm64e-apple-ios27.0 object audit passed
+NativeGOPPresenter: -Werror build and arm64e-apple-ios27.0 object audit passed
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-gop-legacy-display-27.py", line 462, in <module>
+    print(run(['python3', ROOT / 'scripts/prepare-socrates-ufs.py', 'source-drivers',
+          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               '--tree', ROOT, '--device', DEVICE], text=True), end='')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-gop-legacy-display-27.py", line 66, in run
+    return subprocess.check_output([str(x) for x in cmd], timeout=300, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py', 'source-drivers', '--tree', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree', '--device', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device']' returned non-zero exit status 1.
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-Adreno740.log
+Adreno740: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-AppleKeyStoreState.log
+AppleKeyStoreState: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-ArmCpu.log
+ArmCpu: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-ArmDTPlatform.log
+ArmDTPlatform: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-RamBlock.log
+RamBlock: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/component-VirtioMmioBlock.log
+VirtioMmioBlock: -Werror build and arm64e-apple-ios27.0 object audit passed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/kernel-bootstrap.log
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC dtrace_isa.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/arm/unix_signal.c:420:7: warning: cast to smaller integer type 'user32_addr_t' (aka 'unsigned int') from 'mcontext32_t *' (aka 'struct mcontext32 *') [-Wpointer-to-int-cast]
+  420 |                     (user32_addr_t)&((struct user_sigframe32*)sp)->mctx);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/arm/unix_signal.c:645:67: warning: cast to smaller integer type 'user32_addr_t' (aka 'unsigned int') from 'user32_siginfo_t *' (aka 'struct user32_siginfo *') [-Wpointer-to-int-cast]
+  645 |                     CAST_DOWN_EXPLICIT(user32_addr_t, catcher), infostyle, sig, (user32_addr_t)&((struct user_sigframe32*)sp)->sinfo,
+      |                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             CC dtrace_subr_arm.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+2 warnings generated.
+             CC fbt_arm.o
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/arm64/dtrace_isa.c:230:18: warning: variable 'sp' set but not used [-Wunused-but-set-variable]
+  230 |         user_addr_t pc, sp, fp;
+      |                         ^
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/arm64/dtrace_isa.c:297:22: warning: variable 'sp' set but not used [-Wunused-but-set-variable]
+  297 |         user_addr_t     pc, sp, fp;
+      |                             ^
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+2 warnings generated.
+             CC fasttrap_isa.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC disassembler.o
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/arm64/fbt_arm.c:284:31: warning: variable 'savedRegs' set but not used [-Wunused-but-set-variable]
+  284 |         int             foundPushLR, savedRegs;
+      |                                      ^
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC sdt_arm.o
+             CC bsd_stubs.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC nfs_syscalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC netboot.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC dtrace.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC lockprof.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace.c:2167:10: warning: variable 'rval' set but not used [-Wunused-but-set-variable]
+ 2167 |                         void *rval;
+      |                               ^
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace.c:3113:11: warning: variable 'rv' set but not used [-Wunused-but-set-variable]
+ 3113 |         uint32_t rv;
+      |                  ^
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace.c:5277:9: warning: variable 'base' set but not used [-Wunused-but-set-variable]
+ 5277 |                 char *base, *end;
+      |                       ^
+             CC lockstat.o
+             CC dtrace_ptss.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace.c:10705:8: warning: variable 'np' set but not used [-Wunused-but-set-variable]
+ 10705 |                 int *np = NULL;
+       |                      ^
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace.c:15134:7: warning: variable 'rval' set but not used [-Wunused-but-set-variable]
+ 15134 |                 int rval;
+       |                     ^
+             CC dtrace_subr.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC dtrace_glue.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/dtrace_glue.c:551:7: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+  551 |                 int ret = assert_wait(wrapTC, THREAD_UNINT);
+      |                     ^
+             CC dtrace_xoroshiro128_plus.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC blist.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC fbt.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC fbt_blacklist.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sdt.o
+             CC sdt_subr.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC systrace.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC profile_prvd.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:1008:15: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+ 1008 |         int sysnum = SYSTRACE_SYSNUM(parg);
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:349:42: note: expanded from macro 'SYSTRACE_SYSNUM'
+  349 | #define SYSTRACE_SYSNUM(x)              ((int)(x) & ((1 << SYSTRACE_SHIFT) - 1))
+      |                                          ^~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:1010:12: warning: variable 'uargs' set but not used [-Wunused-but-set-variable]
+ 1010 |         uint64_t *uargs = NULL;
+      |                   ^
+2 warnings generated.
+             CC fasttrap.o
+       GENERATE systrace_args.c from bsd.syscalls.master
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+            C++ vfs_exclave_fs_helper.cpo
+clang++: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang++: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC init_sysent.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC syscalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             AS cpu_in_cksum.o
+             AS cpu_copy_in_cksum.o
+             AS cpu_memcmp_mask.o
+             CC systrace_args.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+5 warnings generated.
+     LDFILELIST bsd
+             CC lastkerneldataconst.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC lastkernelconstructor.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC nonlto.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC version.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             LD mach.development.bcm2837.unstripped.noctf
+ld: warning: search path '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/fakeroot/usr/local/lib/kernel/platform' not found
+Undefined symbols for architecture arm64e.kernel:
+  "_boot_cache_input_capture", referenced from:
+      _sheng_dump_user_backtrace in exception.o
+      l_boot_cache_input_capture$auth_ptr$ia$55265 in exception.o
+  "_boot_log_checkpoint", referenced from:
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      ...
+  "_boot_log_panic_record", referenced from:
+      _panic_trap_to_debugger in debug.o
+      l_boot_log_panic_record$auth_ptr$ia$4855 in debug.o
+  "_boot_log_process_exit", referenced from:
+      _proc_prepareexit in kern_exit.o
+      l_boot_log_process_exit$auth_ptr$ia$48814 in kern_exit.o
+  "_boot_log_rounds", referenced from:
+      _bsd_init in bsd_init.o
+  "_boot_log_startup_result", referenced from:
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+      l_boot_log_startup_result$auth_ptr$ia$54535 in kern_exec.o
+  "_boot_log_startup_stage", referenced from:
+      _kernel_startup_log in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      ...
+  "_corecrypto_kext_start", referenced from:
+      _source_corecrypto14_bootstrap in prng_random.o
+  "_native_legacy_display_late_probe", referenced from:
+      _bsd_autoconf in bsd_init.o
+  "_native_legacy_display_probe", referenced from:
+      _bsd_init in bsd_init.o
+      _native_mobile_graphics_client_probe in IOUserClient.cpo
+  "_native_ram_block_gpu_addon", referenced from:
+      _native_gpu_addon_prepare in kern_exec.o
+      l_native_ram_block_gpu_addon$auth_ptr$ia$58622 in kern_exec.o
+  "_native_ram_block_volume_seed", referenced from:
+      _load_init_program in kern_exec.o
+  "_native_source_storage_start", referenced from:
+      _bsd_init in bsd_init.o
+      l_native_source_storage_start$auth_ptr$ia$18983 in bsd_init.o
+  "_native_verified_block_manifest_sha384", referenced from:
+      _native_owner_publish_boot_manifest in IOKitBSDInit.cpo
+      _native_owner_publish_boot_manifest in IOKitBSDInit.cpo
+  "_native_verified_block_root_authorized", referenced from:
+      _bsd_init in bsd_init.o
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+  "_native_verified_block_volume_device", referenced from:
+      _load_init_program in kern_exec.o
+  "_sheng_boot_watchdog_policy", referenced from:
+      _load_init_program in kern_exec.o
+      l_sheng_boot_watchdog_policy$auth_ptr$ia$20679 in kern_exec.o
+ld: symbol(s) not found for architecture arm64e.kernel
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[2]: *** [build_all] Error 2
+make[1]: *** [build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make: *** [build] Error 2
+build-xnu-4k-baseline.sh: line 866: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 ${XNU_UBSAN_MINIMAL_RUNTIME:+UBSAN_MINIMAL_RUNTIME="$XNU_UBSAN_MINIMAL_RUNTIME"} BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/runtime.log
+[438/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_context.c.o
+[439/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cf.c.o
+[440/509] Compiling C object src/freedreno/isa/libir3encode.a.p/encode.c.o
+[441/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cp.c.o
+[442/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cse.c.o
+[443/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_delay.c.o
+[444/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dominance.c.o
+[445/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dce.c.o
+[446/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_disk_cache.c.o
+[447/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_image.c.o
+[448/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize_relative.c.o
+[449/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_liveness.c.o
+[450/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_shared_phi.c.o
+[451/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_parallelcopy.c.o
+[452/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_spill.c.o
+[453/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize.c.o
+[454/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_merge_regs.c.o
+[455/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_subgroups.c.o
+[456/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_compiler_nir.c.o
+[457/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_driver_params_to_ubo.c.o
+[458/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_64b.c.o
+[459/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_analyze_ubo_ranges.c.o
+[460/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_barycentric_at_offset.c.o
+[461/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_sample_pos.c.o
+[462/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_push_consts_to_preamble.c.o
+[463/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_shading_rate.c.o
+[464/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir.c.o
+[465/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_io_offsets.c.o
+[466/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_move_varying_inputs.c.o
+[467/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tex_prefetch.c.o
+[468/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_layer_id.c.o
+[469/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_opt_predicates.c.o
+[470/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tess.c.o
+[471/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_print.c.o
+[472/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_preamble.c.o
+[473/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_opt_preamble.c.o
+[474/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_postsched.c.o
+[475/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_predicates.c.o
+[476/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_remove_unreachable.c.o
+[477/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_validate.c.o
+[478/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_reconvergence.c.o
+[479/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_rpt.c.o
+[480/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader_bisect.c.o
+[481/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_sched.c.o
+[482/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_folding.c.o
+[483/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra.c.o
+[484/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader.c.o
+[485/509] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd5_layout.c.o
+[486/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_validate.c.o
+[487/509] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_format_table.c.o
+[488/509] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_layout.c.o
+[489/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_ra.c.o
+[490/509] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_layout.c.o
+[491/509] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_lrz_layout.c.o
+[492/509] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_spill.c.o
+[493/509] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_view.cc.o
+[494/509] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_tiled_memcpy.cc.o
+[495/509] Linking static target src/util/libmesa_util_simd.a
+[496/509] Linking static target src/util/blake3/libblake3.a
+[497/509] Linking static target src/c11/impl/libmesa_util_c11.a
+[498/509] Linking static target src/util/libxmlconfig.a
+[499/509] Linking static target src/compiler/libcompiler.a
+[500/509] Linking static target src/compiler/spirv/libvtn.a
+[501/509] Linking static target src/compiler/isaspec/libisaspec.a
+[502/509] Linking static target src/freedreno/common/libfreedreno_common.a
+[503/509] Linking static target src/freedreno/isa/libir3decode.a
+[504/509] Linking static target src/freedreno/isa/libir3encode.a
+[505/509] Linking static target src/freedreno/fdl/libfreedreno_layout.a
+[506/509] Linking static target src/freedreno/ir3/libfreedreno_ir3.a
+[507/509] Linking static target src/util/libmesa_util.a
+[508/509] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opt_algebraic.c.o
+[509/509] Linking static target src/compiler/nir/libnir.a
+{
+  "mode": "build",
+  "target": "ios27",
+  "build_profile": "release",
+  "source": "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal",
+  "driver_rev": "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911",
+  "rust_manifest": "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/Cargo.toml",
+  "rust_crate": "native-metal-v2-ffi",
+  "rust_triple": "arm64e-apple-ios",
+  "rust_toolchain": "1.98.0",
+  "objc_mm_count": 1,
+  "pm4_cpp_count": 6,
+  "compiler_shim_count": 1,
+  "out_bundle": "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle"
+}
++ /opt/homebrew/opt/rustup/bin/cargo +1.98.0 build --release -Z build-std=std,panic_unwind --target arm64e-apple-ios --manifest-path /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/Cargo.toml -p native-metal-v2-ffi --target-dir /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/cargo-target
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded foldhash v0.2.0
+  Downloaded addr2line v0.25.1
+  Downloaded adler2 v2.0.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.27
+  Downloaded getopts v0.2.24
+  Downloaded hashbrown v0.17.1
+  Downloaded memchr v2.7.6
+  Downloaded miniz_oxide v0.8.9
+  Downloaded gimli v0.32.3
+  Downloaded object v0.37.3
+  Downloaded libc v0.2.185
+   Compiling compiler_builtins v0.1.160 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.185
+   Compiling object v0.37.3
+   Compiling std v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std)
+   Compiling rustc-std-workspace-core v1.99.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling memchr v2.7.6
+   Compiling rustc-demangle v0.1.27
+   Compiling panic_abort v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/panic_abort)
+   Compiling cfg-if v1.0.4
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.32.3
+   Compiling hashbrown v0.17.1
+   Compiling miniz_oxide v0.8.9
+   Compiling std_detect v0.1.5 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std_detect)
+   Compiling panic_unwind v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling addr2line v0.25.1
+   Compiling proc_macro v0.0.0 (/Users/runner/.rustup/toolchains/1.98.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/proc_macro)
+   Compiling native-metal-schema v0.1.0 (/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/rust)
+   Compiling metal-plan v0.1.0 (/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/rust/metal-plan)
+   Compiling backend-xnu-adreno v0.1.0 (/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/rust/backend-xnu-adreno)
+   Compiling native-metal-v2-ffi v0.1.0 (/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/rust/native-metal-v2-ffi)
+warning: value assigned to `plan_to_checkin` is never read
+     --> rust/native-metal-v2-ffi/src/lib.rs:10629:56
+      |
+10629 |         let mut plan_to_checkin: Option<CommandPlan> = None;
+      |                                                        ^^^^ this value is reassigned later and never used
+...
+11476 |             plan_to_checkin = Some(taken_plan);
+      |             --------------- `plan_to_checkin` is overwritten here before the previous value is read
+      |
+      = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `batch_write_filter` and `scoped_idx_scratch` are never read
+   --> rust/native-metal-v2-ffi/src/lib.rs:571:5
+    |
+501 | struct DeviceInner {
+    |        ----------- fields in this struct
+...
+571 |     batch_write_filter: Arc<AtomicBloom128K>,
+    |     ^^^^^^^^^^^^^^^^^^
+...
+586 |     scoped_idx_scratch: metal_plan::FxHashMap<u64, usize>,
+    |     ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `batch_write_filter` and `imported_token_filter` are never read
+   --> rust/native-metal-v2-ffi/src/lib.rs:604:5
+    |
+598 | struct BatchPools {
+    |        ---------- fields in this struct
+...
+604 |     batch_write_filter: Option<Arc<AtomicBloom128K>>,
+    |     ^^^^^^^^^^^^^^^^^^
+605 |     imported_token_filter: Option<Arc<AtomicBloom128K>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `checkout_plan`, `checkin_plan`, and `checkin_prepared_vecs` are never used
+   --> rust/native-metal-v2-ffi/src/lib.rs:620:8
+    |
+618 | impl BatchPools {
+    | --------------- methods in this implementation
+619 |     /// A plan for a new command buffer: a pooled one when available, else a fresh one.
+620 |     fn checkout_plan(&mut self, batch_id: u64, chip_id: u32) -> CommandPlan {
+    |        ^^^^^^^^^^^^^
+...
+651 |     fn checkin_plan(&mut self, mut plan: CommandPlan) {
+    |        ^^^^^^^^^^^^
+...
+676 |     fn checkin_prepared_vecs(&mut self, mut vecs: metal_plan::PreparedVecs) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `checkout_plan` and `checkout_prepared_vecs` are never used
+   --> rust/native-metal-v2-ffi/src/lib.rs:699:8
+    |
+698 | impl DeviceInner {
+    | ---------------- methods in this implementation
+699 |     fn checkout_plan(&mut self, batch_id: u64) -> CommandPlan {
+    |        ^^^^^^^^^^^^^
+...
+718 |     fn checkout_prepared_vecs(&mut self) -> metal_plan::PreparedVecs {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `nm_pm4_a740_take_last_failure` is never used
+   --> rust/native-metal-v2-ffi/src/lib.rs:235:8
+    |
+235 |     fn nm_pm4_a740_take_last_failure(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `native-metal-v2-ffi` (lib) generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 51.34s
++ /opt/homebrew/opt/llvm/bin/llvm-objcopy --redefine-sym=_pthread_create=_nmb_pac_pthread_create --redefine-sym=__tlv_atexit=_nmb_pac_tlv_atexit --redefine-sym=_atexit=_nmb_pac_atexit --redefine-sym=___cxa_atexit=_nmb_pac_cxa_atexit --redefine-sym=__dyld_register_func_for_add_image=_nmb_pac_dyld_register_func_for_add_image --redefine-sym=__Unwind_Backtrace=_nmb_pac_Unwind_Backtrace --redefine-sym=_dlsym=_nmb_pac_dlsym /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/cargo-target/arm64e-apple-ios/release/libnative_metal_v2_ffi.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libnative_metal_v2_ffi_pac.a
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -std=c11 -Wall -Wextra -Werror -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/objc/NativeAdrenoMetalV2/RustPacBoundary.c -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/RustPacBoundary.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/descriptors_a740.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_descriptors_a740.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/emitter.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_emitter.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/gmem_a740.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_gmem_a740.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/ib_writer.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_ib_writer.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/sysmem_3d.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_sysmem_3d.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers/generated -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/third_party/mesa-registers -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/pm4-a740/src/ubwc_a740.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_ubwc_a740.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar rcs /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libpm4_a740.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_descriptors_a740.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_emitter.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_gmem_a740.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_ib_writer.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_sysmem_3d.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/pm4_ubwc_a740.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -DNM_COMPILER_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/compiler-shim/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/compiler-shim/src/compiler_shim.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/shim_compiler_shim.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar rcs /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libcompiler_shim.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/shim_compiler_shim.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/air_cache.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_cache.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/air_metadata.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_metadata.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/air_to_nir.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_to_nir.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/air_to_nir_cabi.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_to_nir_cabi.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/bitcode_reader.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_bitcode_reader.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/ir3_pipeline.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_ir3_pipeline.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -std=c++20 -Wall -Wextra -Werror -DNM_AIR_HAS_MESA=1 -DHAVE_FUNC_ATTRIBUTE_PACKED=1 -DNDEBUG -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_PTHREAD=1 -DHAVE_TIMESPEC_GET=1 -DHAVE_STRUCT_TIMESPEC=1 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/include -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/common -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/mesa-work/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3 -isystem /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa -c /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/src/mtlb_parser.cpp -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_mtlb_parser.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar rcs /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libair_to_nir.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_cache.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_metadata.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_to_nir.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_air_to_nir_cabi.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_bitcode_reader.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_ir3_pipeline.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/air_mtlb_parser.o
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -target arm64e-apple-ios27.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O3 -DNDEBUG -fno-exceptions -fno-cxx-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-rtti -fno-stack-protector -fvisibility-inlines-hidden -fno-objc-exceptions -fno-objc-arc-exceptions -fno-objc-msgsend-selector-stubs -std=c++20 -fobjc-arc -Wno-deprecated-declarations -bundle -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/drivers/Adreno740 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/drivers/GopFramebuffer -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/schema/include -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/objc/NativeAdrenoMetalV2 -I /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/cpp/air-to-nir/include -x objective-c++ /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/drivers/NativeMetal/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm -x none /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/objs/RustPacBoundary.o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libnative_metal_v2_ffi_pac.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libpm4_a740.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libcompiler_shim.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/libair_to_nir.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/ir3/libfreedreno_ir3.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa/libir3encode.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/isa/libir3decode.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/common/libfreedreno_common.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/freedreno/fdl/libfreedreno_layout.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/spirv/libvtn.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/nir/libnir.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/libcompiler.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/compiler/isaspec/libisaspec.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/util/libmesa_util.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/c11/impl/libmesa_util_c11.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/util/libmesa_util_simd.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/util/blake3/libblake3.a /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/mesa-tu-ios27/src/util/libxmlconfig.a -Wl,-dead_strip -Wl,-map,/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/NativeAdrenoMetal.map -lobjc -lz -framework Foundation -framework Metal -framework IOSurface -framework IOKit -o /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+ld: warning: ignoring duplicate libraries: '-lobjc'
++ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/rust-pac-rewrite.py /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle/NativeAdrenoMetal /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-v2-work-ios27/NativeAdrenoMetal.map libnative_metal_v2_ffi_pac.a
+PASS: Rust indirect branches routed through PAC trampolines: 604 blr, 55 br (tail-calls), 51 jump-table br preserved (15 objects; audit=51 jt / 55 br / 604 blr)
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -x /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle/NativeAdrenoMetal
++ /usr/bin/codesign --force --sign - --pagesize 16384 --identifier org.blu-sharky.NativeAdrenoMetal /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle
++ /usr/bin/codesign --verify --strict /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle
+PASS - built & verified NativeAdrenoMetalV2 bundle at /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/native-metal-plugin-ios27/NativeAdrenoMetal.bundle (CDHash=aea1215b2c733cc69d9320cf8ad45fed2a41f802, air_cache_entries=0)
+644        622 addons/NativeAdrenoMetal.bundle/Info.plist
+755   15838640 addons/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+644       2020 addons/NativeAdrenoMetal.bundle/_CodeSignature/CodeResources
+644       1048 addons/NativeAdrenoMetal.bundle/gpu-build.json
+644          2 addons/NativeAdrenoMetal.publish
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/gpuaddon.bin: 5 files, 3306528 bytes
+"disk7" ejected.
+Built signed arm64e BlueTool: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth/userland/build/BlueTool; CDHash 616cb4d3eee2cf0e4a89655dbe525b29ba2f29db
+ld: warning: static initializer 'ltmp6' found in '/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/Type0-adacb6.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+Built signed arm64e native capability adapter: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth/userland/build/QcaBTType0.dylib; CDHash ee4c3d79266519fffa8c8819e11727d651dc85ed
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth/userland/bin/bluetoothd: replacing existing signature
+Built signed native Bluetooth userland: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth/userland
+Staged Bluetooth firmware: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth/firmware/qca
+Staged Bluetooth runtime: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth
+"disk7" ejected.
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/bluetooth-addon.bin: 11 files
+verified locked Linux/mac80211/cfg80211, FreeBSD and supplicant sources: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/out/source-identity.json
+staged original wpa_supplicant with native backend: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/out/wpa-src
+built ios native supplicant: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/out/wpa-ios/bin/wpa_supplicant
+staged signed native Wi-Fi service: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/wifi; CDHash 3724b819cdf55933312b24e8e2db518e4bc3c05d
+"disk7" ejected.
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/wifi-addon.bin: 20 files
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/apple-trust.bundle 89152 bytes [3547, 130, 34]
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/prepare-21m4a6ie/owner-trust.bundle: 3 -> 4 modules, last has 6 hashes
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/storage-headers.log
+PASS: 19 public IOStorageFamily headers prepared at 7edb88fbae296fb7c8ce2f64e115e116e566d51c
+--- step output
+===== select Xcode
+Xcode 26.6
+Build version 17F113
+26.5
+===== tools
+[33mWarning:[0m cmake 4.5.1 is already installed and up-to-date.
+To reinstall 4.5.1, run:
+  brew reinstall cmake
+[33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+To reinstall 1.13.2, run:
+  brew reinstall ninja
+[33mWarning:[0m pkgconf 3.0.11 is already installed and up-to-date.
+To reinstall 3.0.11, run:
+  brew reinstall pkgconf
+[33mWarning:[0m rustup 1.29.3 is already installed and up-to-date.
+To reinstall 1.29.3, run:
+  brew reinstall rustup
+[33mWarning:[0m zstd 1.6.0 is already installed and up-to-date.
+To reinstall 1.6.0, run:
+  brew reinstall zstd
+[33mWarning:[0m openssl@3 3.5.10 is already installed and up-to-date.
+To reinstall 3.5.10, run:
+  brew reinstall openssl@3
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest dtc (1.8.1)
+✔︎ Bottle Manifest llvm (23.1.7_1)
+✔︎ Bottle Manifest lld (23.1.7)
+✔︎ Bottle Manifest mtools (4.0.50)
+✔︎ Bottle Manifest bison (3.8.2)
+✔︎ Bottle Manifest unifdef (2.12)
+✔︎ Bottle Manifest glslang (16.7.0)
+✔︎ Bottle Manifest ipsw (3.1.762)
+[34m==>[0m [1mWould install 8 formulae:[0m
+dtc      1.8.1     (145.6KB)
+llvm     23.1.7_1  (457.1MB)
+lld      23.1.7    (1.9MB)
+mtools   4.0.50    (185KB)
+bison    3.8.2     (1.1MB)
+unifdef  2.12      (59.3KB)
+glslang  16.7.0    (928.1KB)
+ipsw     3.1.762   (27.8MB)
+[34m==>[0m [1mWould install 1 dependency for llvm:[0m
+z3 5.5.0
+[34m==>[0m [1mWould install 2 dependencies for lld:[0m
+z3    5.5.0
+llvm  23.1.7_1
+[34m==>[0m [1mWould install 2 dependencies for glslang:[0m
+spirv-headers  1.4.363.0
+spirv-tools    1.4.363.0
+[32m==>[0m [1mFetching downloads for: [32mdtc[39m, [32mllvm[39m, [32mlld[39m, [32mmtools[39m, [32mbison[39m, [32munifdef[39m, [32mglslang[39m and [32mipsw[39m[0m
+✔︎ Bottle Manifest z3 (5.5.0)
+✔︎ Bottle Manifest spirv-headers (1.4.363.0)
+✔︎ Bottle mtools (4.0.50)
+✔︎ Bottle unifdef (2.12)
+✔︎ Bottle dtc (1.8.1)
+✔︎ Bottle lld (23.1.7)
+✔︎ Bottle Manifest spirv-tools (1.4.363.0)
+✔︎ Bottle bison (3.8.2)
+✔︎ Bottle glslang (16.7.0)
+✔︎ Bottle spirv-headers (1.4.363.0)
+✔︎ Bottle spirv-tools (1.4.363.0)
+✔︎ Bottle z3 (5.5.0)
+✔︎ Bottle ipsw (3.1.762)
+✔︎ Bottle llvm (23.1.7_1)
+[34m==>[0m [1mPouring dtc--1.8.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/dtc/1.8.1: 19 files, 588.2KB
+[32m==>[0m [1mInstalling llvm dependency: [32mz3[39m (5.5.0)[0m
+[34m==>[0m [1mPouring z3--5.5.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.7MB
+[32m==>[0m [1mInstalling [32mllvm[39m[0m
+[34m==>[0m [1mPouring llvm--23.1.7_1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+[34m==>[0m [1mPouring lld--23.1.7.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/lld/23.1.7: 44 files, 6MB
+[34m==>[0m [1mPouring mtools--4.0.50.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/mtools/4.0.50: 69 files, 603.2KB
+[34m==>[0m [1mPouring bison--3.8.2.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/bison/3.8.2: 100 files, 3.9MB
+[34m==>[0m [1mPouring unifdef--2.12.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/unifdef/2.12: 10 files, 296.1KB
+[32m==>[0m [1mInstalling dependencies for glslang:[0m [32mspirv-headers[39m and [32mspirv-tools[39m[0m
+[32m==>[0m [1mInstalling glslang dependency: [32mspirv-headers[39m (1.4.363.0)[0m
+[34m==>[0m [1mPouring spirv-headers--1.4.363.0.all.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/spirv-headers/1.4.363.0: 98 files, 3.8MB
+[32m==>[0m [1mInstalling glslang dependency: [32mspirv-tools[39m (1.4.363.0)[0m
+[34m==>[0m [1mPouring spirv-tools--1.4.363.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/spirv-tools/1.4.363.0: 52 files, 10.2MB
+[32m==>[0m [1mInstalling [32mglslang[39m[0m
+[34m==>[0m [1mPouring glslang--16.7.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/glslang/16.7.0: 36 files, 3.3MB
+[34m==>[0m [1mPouring ipsw--3.1.762.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/ipsw/3.1.762: 10 files, 87.2MB
+[32m==>[0m [1mCaveats[0m
+Bash completion has been installed to:
+  /opt/homebrew/etc/bash_completion.d
+[34m==>[0m [1mllvm[0m
+CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD and LLDB are now provided in separate formulae:
+  brew install lld
+  brew install lldb
+
+Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+see https://github.com/llvm/llvm-project/pull/205370
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable
+(support for this may be removed in a future major LLVM release):
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have llvm first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+
+For compilers to find llvm you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+  export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+
+For cmake to find llvm you may need to set:
+  export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+[34m==>[0m [1mbison[0m
+bison is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have bison first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/bison/bin:\$PATH >> /Users/runner/.bash_profile
+
+For compilers to find bison you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/bison/lib
+[34m==>[0m [1munifdef[0m
+unifdef is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have unifdef first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/unifdef/bin:\$PATH >> /Users/runner/.bash_profile
+info: syncing channel updates for 1.98.0-aarch64-apple-darwin
+info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+info: downloading 4 components
+
+  1.98.0-aarch64-apple-darwin installed - rustc 1.98.0 (88d9e12ae 2026-08-18)
+
+info: self-update is disabled for this build of rustup
+info: any updates to rustup will need to be fetched with your system package manager
+info: using existing install for 1.98.0-aarch64-apple-darwin
+info: default toolchain set to 1.98.0-aarch64-apple-darwin
+
+  1.98.0-aarch64-apple-darwin unchanged - rustc 1.98.0 (88d9e12ae 2026-08-18)
+
+===== UEFI local inputs and vendor firmware
+74dc5a8e3c7c44baed23ac5fbc37757cbefa5b808f8baf442b4a9c347591aa69  uefi/Resources/DTBs/socrates.dtb
+72de25543341ba515be3872749b5fe7501468019acb6d8d997ae4a5bb19493fa  uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi
+531477810e7c3a9f1e4d5e6d171508ce1caa88bd5aab0131abd8f1b92dd81a23  uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b
+extracted vendor/firmware/a740_sqe.fw (76724 bytes)
+extracted vendor/firmware/a740_zap.b00 (148 bytes)
+extracted vendor/firmware/a740_zap.b01 (1072 bytes)
+extracted vendor/firmware/a740_zap.b02 (3896 bytes)
+extracted vendor/firmware/a740_zap.elf (5168 bytes)
+extracted vendor/firmware/a740_zap.mdt (4044 bytes)
+extracted vendor/firmware/gmu_gen70200.bin (66844 bytes)
+extracted recovery/firmware/goodix_cfg_group_m11.bin (1627 bytes)
+extracted recovery/firmware/goodix_firmware_m11.bin (223744 bytes)
+extracted Resources/DTBs/socrates.dtb (801725 bytes)
+optional novatek/novatek_nt36532_n81a_fw_csot.bin: [Errno 2] No such file or directory: 'vendor-dump/novatek/novatek_nt36532_n81a_fw_csot.bin'
+ok       vendor/firmware/a740_sqe.fw
+ok       vendor/firmware/a740_zap.b00
+ok       vendor/firmware/a740_zap.b01
+ok       vendor/firmware/a740_zap.b02
+ok       vendor/firmware/a740_zap.elf
+ok       vendor/firmware/a740_zap.mdt
+ok       vendor/firmware/gmu_gen70200.bin
+ok       recovery/firmware/goodix_cfg_group_m11.bin
+ok       recovery/firmware/goodix_firmware_m11.bin
+ok       Resources/DTBs/socrates.dtb
+optional novatek/novatek_nt36532_n81a_fw_csot.bin
+== fetch https://github.com/UniXNU/UniXNU-sm8550-common.git 507be685956d
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/UniXNU-sm8550-common-0803e7eb fetch -q --depth 1 origin 507be685956d29a7e0f256f44547b732618c5375
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device
+== fetch https://github.com/apple-oss-distributions/xnu.git ac9718fb1af6
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/xnu-3199e8bc fetch -q --depth 1 origin ac9718fb1af618d5ce8678d0dc6e8a58f252216f
+== fetch https://github.com/apple-oss-distributions/libplatform.git b7ed7cf5cf7d
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/libplatform-e8393748 fetch -q --depth 1 origin b7ed7cf5cf7dd12b98672435db2225a860f199d8
+== fetch https://github.com/apple-oss-distributions/libdispatch.git 701f4d1a24ae
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/libdispatch-4941bbbe fetch -q --depth 1 origin 701f4d1a24ae9c6863901bbbb22624b7d1b87321
+== fetch https://github.com/apple-oss-distributions/AvailabilityVersions.git 149b1777f3e8
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/AvailabilityVersions-8280ff26 fetch -q --depth 1 origin 149b1777f3e8c2133042d8e188f72e3adf6a7110
+== fetch https://github.com/microsoft/mu_basecore.git cfb93724a06f
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c fetch -q --depth 1 origin cfb93724a06ff86ff5ba971413368a7809ee42a5
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c submodule update --init --depth 1 -- MdePkg/Library/BaseFdtLib/libfdt MdePkg/Library/MipiSysTLib/mipisyst BaseTools/Source/C/BrotliCompress/brotli MdeModulePkg/Library/BrotliCustomDecompressLib/brotli SecurityPkg/DeviceSecurity/SpdmLib/libspdm
+Submodule 'BaseTools/Source/C/BrotliCompress/brotli' (https://github.com/google/brotli) registered for path 'BaseTools/Source/C/BrotliCompress/brotli'
+Submodule 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli' (https://github.com/google/brotli) registered for path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+Submodule 'MdePkg/Library/BaseFdtLib/libfdt' (https://github.com/devicetree-org/pylibfdt.git) registered for path 'MdePkg/Library/BaseFdtLib/libfdt'
+Submodule 'MdePkg/Library/MipiSysTLib/mipisyst' (https://github.com/MIPI-Alliance/public-mipi-sys-t.git) registered for path 'MdePkg/Library/MipiSysTLib/mipisyst'
+Submodule 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm' (https://github.com/DMTF/libspdm.git) registered for path 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c/BaseTools/Source/C/BrotliCompress/brotli'...
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'...
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseFdtLib/libfdt'...
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c/MdePkg/Library/MipiSysTLib/mipisyst'...
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'...
+From https://github.com/google/brotli
+ * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+Submodule path 'BaseTools/Source/C/BrotliCompress/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+From https://github.com/google/brotli
+ * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+Submodule path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+From https://github.com/devicetree-org/pylibfdt
+ * branch            cfff805481bdea27f900c32698171286542b8d3c -> FETCH_HEAD
+Submodule path 'MdePkg/Library/BaseFdtLib/libfdt': checked out 'cfff805481bdea27f900c32698171286542b8d3c'
+From https://github.com/MIPI-Alliance/public-mipi-sys-t
+ * branch            370b5944c046bab043dd8b133727b2135af7747a -> FETCH_HEAD
+Submodule path 'MdePkg/Library/MipiSysTLib/mipisyst': checked out '370b5944c046bab043dd8b133727b2135af7747a'
+From https://github.com/DMTF/libspdm
+ * branch            f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d -> FETCH_HEAD
+Submodule path 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm': checked out 'f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d'
+== fetch https://github.com/apple-oss-distributions/libpthread.git 1f4f5265b319
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/libpthread-4ff01b57 fetch -q --depth 1 origin 1f4f5265b319111142f1bf3a27d4484ef5a98314
+== fetch https://github.com/ONLYA/corecrypto-2023.git 11fba65b12d8
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/corecrypto-2023-c0651bae fetch -q --depth 1 origin 11fba65b12d8830630e248dfa8344caf8b065f26
+== fetch https://github.com/apple-oss-distributions/IOStorageFamily.git 7edb88fbae29
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/IOStorageFamily-a4f5240a fetch -q --depth 1 origin 7edb88fbae296fb7c8ce2f64e115e116e566d51c
+== fetch https://github.com/apple-oss-distributions/IOHIDFamily.git e31e90a24c27
++ git -C /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/IOHIDFamily-f53ac321 fetch -q --depth 1 origin e31e90a24c27ad6cbe981650d12a1a4124065b03
+== wrote /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/unixnu.lock
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/deps/linux'...
+warning: filtering not recognized by server, ignoring
+warning: refs/tags/v7.0.14 b38d6c0b6e7f406a7feb7d46f184ec3edaac8c3b is not a commit!
+Cloning into '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/deps/freebsd'...
+From https://github.com/freebsd/freebsd-src
+ * branch            95719d8a895bf8170851e9844d9b4092b1d2b6fe -> FETCH_HEAD
+HEAD is now at 95719d8 Add UPDATING entries and bump version
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/tools/fetch-sources.py:83: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  package.extractall(ROOT / "deps")
+verified locked Linux/mac80211/cfg80211, FreeBSD and supplicant sources: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/drivers/Ath12kWifi/out/source-identity.json
+ok       vendor/firmware/a740_sqe.fw
+ok       vendor/firmware/a740_zap.b00
+ok       vendor/firmware/a740_zap.b01
+ok       vendor/firmware/a740_zap.b02
+ok       vendor/firmware/a740_zap.elf
+ok       vendor/firmware/a740_zap.mdt
+ok       vendor/firmware/gmu_gen70200.bin
+ok       recovery/firmware/goodix_cfg_group_m11.bin
+ok       recovery/firmware/goodix_firmware_m11.bin
+ok       Resources/DTBs/socrates.dtb
+optional novatek/novatek_nt36532_n81a_fw_csot.bin
+== step deps
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device
+== wrote /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/unixnu.lock
+== ipsw: remote https://updates.cdn-apple.com/2026FallFCS/6074e110-d48d-40c2-b0e8-b611520941a3/iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0.1_24A446_Restore.ipsw
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/ipsw/24A446/kernelcache.decompressed
+== ipsw: extracting DeviceTree (Firmware/all_flash/DeviceTree.j820ap.im4p, 0 MiB)
+== ipsw: DeviceTree - up to 1 parallel ranges - 8 MiB per range
+== ipsw: DeviceTree - 100.0% - 0.1/0.1 MiB - 0.1 MiB/s - elapsed 0s - ETA 0s
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/ipsw/24A446/DeviceTree.j820ap.im4p
+== ipsw: extracting StaticTrustCache (Firmware/043-68950-668.dmg.aea.trustcache, 0 MiB)
+== ipsw: StaticTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: StaticTrustCache - 100.0% - 0.1/0.1 MiB - 0.1 MiB/s - elapsed 0s - ETA 0s
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/ipsw/24A446/043-68950-668.dmg.aea.trustcache
+== ipsw: extracting Cryptex1,SystemTrustCache (Firmware/043-69086-713.dmg.aea.trustcache, 0 MiB)
+== ipsw: Cryptex1,SystemTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: Cryptex1,SystemTrustCache - 100.0% - 0.0/0.0 MiB - 3.0 MiB/s - elapsed 0s - ETA 0s
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/ipsw/24A446/043-69086-713.dmg.aea.trustcache
+== step preflight
+== configuration socrates_ios27_defconfig -> /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/.config
+== step patches
+== patch 01 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/bcm2837-machine-config.patch
+== patch 02 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/local-availability.patch
+== patch 03 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/cxx-flag-dependencies.patch
+== patch 04 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/external-archive-dependencies.patch
+== patch 05 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/public-entitlements-header.patch
+== patch 06 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/apple-only-cpu-tunables.patch
+== patch 07 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/non-apple-cache-monitor.patch
+== patch 08 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-4k-bootstrap-capacity.patch
+== patch 09 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-dt-panic-region.patch
+== patch 10 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/armvirt-platform-personality.patch
+== patch 11 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-aes-personality.patch
+== patch 12 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/null-root-media.patch
+== patch 13 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzx-pmap-sync-64bit-pa.patch
+== patch 14 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-quiet-managed-page-report.patch
+== patch 15 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-priv-work-interval.patch
+== patch 16 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-work-interval-instance.patch
+== patch 17 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-work-interval-soft-fail.patch
+== patch 18 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/kernel-sdk-root.patch
+== patch 19 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/source-machine-layer.patch
+== patch 20 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-pac-keys.patch
+== patch 21 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-pac-arm64-user-jop.patch
+== patch 22 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-at-par-sync.patch
+== patch 23 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/public-entitlements-v2-header.patch
+== patch 24 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/no-apple-cpu-counters.patch
+== patch 25 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/apple-only-core-type.patch
+== patch 26 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/public-pmap-sart.patch
+== patch 27 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/public-pmap-without-monitor.patch
+== patch 28 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/optional-kernel-support-archive.patch
+== patch 29 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/public-missing-definitions.patch
+== patch 30 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/source-corecrypto14-bootstrap.patch
+== patch 31 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/source-pthread-bootstrap.patch
+== patch 32 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-arm-pan.patch
+== patch 33 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/mockfs-intermediate-lookup.patch
+== patch 34 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/mockfs-memory-device-width.patch
+== patch 35 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/mockfs-statfs.patch
+== patch 36 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/mockfs-test-file.patch
+== patch 37 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/mockfs-typed-allocation.patch
+== patch 38 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-lookup-trace.patch
+== patch 39 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-union-getattrlistbulk.patch
+== patch 40 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-union-lower-directory.patch
+== patch 41 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-union-statfs-fsid.patch
+== patch 42 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-work-interval-trace.patch
+== patch 43 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-component-load-probes.patch
+== patch 44 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-legacy-start.patch
+== patch 45 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-native-gpu-broker.patch
+== patch 46 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-boot-manifest.patch
+== patch 47 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-cache-carrier.patch
+== patch 48 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-root-binding-audit.patch
+== patch 49 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-root-crypto-probe.patch
+== patch 50 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-z-air-init.patch
+== patch 51 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzw-native-adreno-sandbox-grant.patch
+== patch 52 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzwb-native-sandbox-grant-set-properties.patch
+== patch 53 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzyc-owner-skip-launch-constraints.patch
+== patch 54 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-4k-user-abi.patch
+== patch 55 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-4k-signature-hash-cache.patch
+== patch 56 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-4k-shared-region-slide.patch
+== patch 57 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-text-fixup.patch
+== patch 58 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/non-apple-iommu-bootstrap.patch
+== patch 59 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/offline-owner-systemos-mount.patch
+== patch 60 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzy-native-gpu-addon-mount.patch
+== patch 61 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzy-staged-system-apps.patch
+== patch 62 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzyb-native-cryptex-os-view.patch
+== patch 63 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64e-threaded-starts.patch
+== patch 64 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-security-init.patch
+== patch 65 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/trustcache-runtime-layout.patch
+== patch 66 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/fileset-unmapped-call.patch
+== patch 67 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-4k-block-split.patch
+== patch 68 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-modload-lock-order.patch
+== patch 69 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-union-readdir-eof.patch
+== patch 70 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-ccidx-cache-info.patch
+== patch 71 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-pmap-remove-batch.patch
+== patch 72 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64e-workloop-active-eventsource.patch
+== patch 73 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-hotpath-cache-idle.patch
+== patch 74 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-memorystatus-idle-warn.patch
+== patch 75 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-ui-critical-tg-ageout.patch
+== patch 76 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-bcm2837-16k-option.patch
+== patch 77 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/bindfs-stable-fsid-uuid-and-ls-store-persist.patch
+== patch 78 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-wifi-association-event.patch
+== patch 79 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-non-cprotect-compat.patch
+== patch 80 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/native-ktrace-bg-policy.patch
+== patch 81 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-connectivity-tg-isolation.patch
+== patch 82 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-user-ssbs-default.patch
+== patch 83 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-commpage-crypto-from-isar0.patch
+== patch 84 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/necp-signing-id-without-appid.patch
+== patch 85 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/iokit-platform-serial-string.patch
+== patch 86 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/shutdown-initproc-fault-and-proc-rele-guard.patch
+== patch 87 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm-save-panic-info-null-guard.patch
+== patch 88 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/pe-nested-panic-null-info.patch
+== patch 89 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/arm64-aff2-mpidr-and-16cpus.patch
+== patch 90 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/UniXNU-sm8550-common-0803e7eb/patches/xnu-12377/sheng-platform-power.patch
+== patch 91 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/UniXNU-sm8550-common-0803e7eb/patches/xnu-12377/native-smp-secondary.patch
+== patch 92 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/zzz-boot-progress.patch
+== patch 93 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/darwin26-syscalls.patch
+== patch 94 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/darwin26-kpi.patch
+== patch 95 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/darwin26-launch-constraint-kpi.patch
+== patch 96 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/patches/xnu-12377/darwin26-shared-region.patch
+== patch 97 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/profiles/os/ios-27.0.1-24A446/patches/xnu-12377/vm-apple-protect-decrypt-err.patch
+== patch 98 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/profiles/os/macos-27.3-26C5035r/patches/xnu-12377/owner-compat-inject.patch
+== patch 99 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/profiles/os/ios-27.0.1-24A446/patches/xnu-12377/ios-auth-compat-addon-mount.patch
+== patch 100 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzye-sheng-cpu-idle.patch
+== patch 101 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzyf-sheng-amp.patch
+== patch 102 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/source-storage-runtime.patch
+== patch 103 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzz-sheng-ipados27-bringup.patch
+== patch 104 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/vmwait-dyld-pager-source-release.patch
+== patch 105 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzz-sheng-latency-trace.patch
+== patch 106 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzzzz-sheng-exit-latency.patch
+== patch 107 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzzzzz-sheng-unnest-trace.patch
+== patch 108 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-wifi-launchd-cache.patch
+== patch 109 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-bluetooth-runtime.patch
+== patch 110 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-main-thread-profile.patch
+== patch 111 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-cache-input-diagnostic.patch
+== patch 112 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-bluetooth-exit-diagnostic.patch
+== patch 113 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzzzzzz-sheng-sigp-reinit-assert.patch
+== patch 114 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/socrates-arm64e-lse-atomics.patch
+== patch 115 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/socrates-16k-data-const-fit.patch
+== patch 116 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzzzzzzz-sheng-edge-matrix.patch
+== patch 117 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-edge-prime-cpu.patch
+== patch 118 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/zzzzzz-sheng-bsd-checkpoints.patch
+== patch 119 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-bootstrap-checkpoints.patch
+== patch 120 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-headless-startup-checkpoints.patch
+== patch 121 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-startup-failure-log.patch
+== patch 122 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-process-exit-log.patch
+== patch 123 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-platform-sleep.patch
+== patch 124 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-psci-idle.patch
+== patch 125 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/sheng-cpu-sched-ccidx.patch
+== patch 126 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device/patches/xnu-12377/socrates-backlight-overlay-mount.patch
+== step build
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27
+== submodules /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device
+== tree /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree
+== root policies: 2 windows - matching owner key, UUIDs and verified image records
+== kernel preflight: 25 selected components - archive inputs present
+== ipsw: remote https://updates.cdn-apple.com/2026FallFCS/6074e110-d48d-40c2-b0e8-b611520941a3/iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0.1_24A446_Restore.ipsw
+== ipsw: extracting OS (043-68950-668.dmg.aea, 7872 MiB)
+== ipsw: OS - up to 64 parallel ranges - 8 MiB per range
+== ipsw: OS - 7.5% - 592.0/7872.0 MiB - 59.1 MiB/s - elapsed 10s - ETA 123s
+== ipsw: warning - bytes 1526726656-1535115263 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2063597568-2071986175 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2088763392-2097151999 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2097152000-2105540607 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2113929216-2122317823 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2130706432-2139095039 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2139095040-2147483647 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2088763392-2097151999 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 3/4 in 2s
+== ipsw: warning - bytes 2214592512-2222981119 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 2222981120-2231369727 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 23.4% - 1840.0/7872.0 MiB - 91.8 MiB/s - elapsed 20s - ETA 65s
+== ipsw: warning - bytes 3112173568-3120562175 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 3246391296-3254779903 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 3338665984-3347054591 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 3246391296-3254779903 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 3/4 in 2s
+== ipsw: warning - bytes 3372220416-3380609023 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 36.0% - 2832.0/7872.0 MiB - 93.1 MiB/s - elapsed 30s - ETA 54s
+== ipsw: warning - bytes 4605345792-4613734399 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 49.8% - 3920.0/7872.0 MiB - 96.9 MiB/s - elapsed 40s - ETA 40s
+== ipsw: warning - bytes 4647288832-4655677439 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 4747952128-4756340735 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 4915724288-4924112895 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 4974444544-4982833151 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 4991221760-4999610367 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 64.8% - 5104.0/7872.0 MiB - 101.2 MiB/s - elapsed 50s - ETA 27s
+== ipsw: warning - bytes 6006243328-6014631935 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6794772480-6803161087 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6878658560-6887047167 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6928990208-6937378815 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6937378816-6945767423 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6962544640-6970933247 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6979321856-6987710463 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6970933248-6979321855 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 7046430720-7054819327 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 79.0% - 6216.0/7872.0 MiB - 102.7 MiB/s - elapsed 60s - ETA 16s
+== ipsw: warning - bytes 7063207936-7071596543 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 7079985152-7088373759 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 7834959872-7843348479 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 97.6% - 7680.0/7872.0 MiB - 108.8 MiB/s - elapsed 70s - ETA 1s
+== ipsw: OS - 100.0% - 7872.0/7872.0 MiB - 109.1 MiB/s - elapsed 72s - ETA 0s
+== ipsw: fetching the AEA key of 043-68950-668.dmg.aea
+== ipsw: decrypting 043-68950-668.dmg.aea
+== ipsw: extracting Cryptex1,AppTrustCache (Firmware/043-69297-793.dmg.trustcache, 0 MiB)
+== ipsw: Cryptex1,AppTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: Cryptex1,AppTrustCache - 100.0% - 0.0/0.0 MiB - 0.0 MiB/s - elapsed 0s - ETA 0s
++ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-boot-runtime.py --request /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/request.json
+== runtime: Data UUID A339BCAE-DC38-41A5-B91E-2DBA7ECD3624; preserved seed sha256 7980b209a9fdde67dbc8481c8f3677569f961338cc857417dc3f8df48004b98d
+== kernel: XNU
+== kernel: prepare XNU ac9718fb1af6
++ git clone --quiet --shared --no-checkout /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/feeds/xnu-3199e8bc /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/xnu-work
+== kernel: patch bcm2837-machine-config.patch
+== kernel: patch local-availability.patch
+== kernel: patch cxx-flag-dependencies.patch
+== kernel: patch external-archive-dependencies.patch
+== kernel: patch public-entitlements-header.patch
+== kernel: patch apple-only-cpu-tunables.patch
+== kernel: patch non-apple-cache-monitor.patch
+== kernel: patch native-4k-bootstrap-capacity.patch
+== kernel: patch native-dt-panic-region.patch
+== kernel: patch armvirt-platform-personality.patch
+== kernel: patch native-aes-personality.patch
+== kernel: patch null-root-media.patch
+== kernel: patch zzx-pmap-sync-64bit-pa.patch
+== kernel: patch native-quiet-managed-page-report.patch
+== kernel: patch native-priv-work-interval.patch
+== kernel: patch native-work-interval-instance.patch
+== kernel: patch native-work-interval-soft-fail.patch
+== kernel: patch kernel-sdk-root.patch
+== kernel: patch source-machine-layer.patch
+== kernel: patch native-pac-keys.patch
+== kernel: patch native-pac-arm64-user-jop.patch
+== kernel: patch native-at-par-sync.patch
+== kernel: patch public-entitlements-v2-header.patch
+== kernel: patch no-apple-cpu-counters.patch
+== kernel: patch apple-only-core-type.patch
+== kernel: patch public-pmap-sart.patch
+== kernel: patch public-pmap-without-monitor.patch
+== kernel: patch optional-kernel-support-archive.patch
+== kernel: patch public-missing-definitions.patch
+== kernel: patch source-corecrypto14-bootstrap.patch
+== kernel: patch source-pthread-bootstrap.patch
+== kernel: patch native-arm-pan.patch
+== kernel: patch mockfs-intermediate-lookup.patch
+== kernel: patch mockfs-memory-device-width.patch
+== kernel: patch mockfs-statfs.patch
+== kernel: patch mockfs-test-file.patch
+== kernel: patch mockfs-typed-allocation.patch
+== kernel: patch native-lookup-trace.patch
+== kernel: patch native-union-getattrlistbulk.patch
+== kernel: patch native-union-lower-directory.patch
+== kernel: patch native-union-statfs-fsid.patch
+== kernel: patch native-work-interval-trace.patch
+== kernel: patch offline-component-load-probes.patch
+== kernel: patch offline-legacy-start.patch
+== kernel: patch offline-native-gpu-broker.patch
+== kernel: patch offline-owner-boot-manifest.patch
+== kernel: patch offline-owner-cache-carrier.patch
+== kernel: patch offline-owner-root-binding-audit.patch
+== kernel: patch offline-owner-root-crypto-probe.patch
+== kernel: patch offline-owner-z-air-init.patch
+== kernel: patch zzw-native-adreno-sandbox-grant.patch
+== kernel: patch zzwb-native-sandbox-grant-set-properties.patch
+== kernel: patch zzyc-owner-skip-launch-constraints.patch
+== kernel: patch native-4k-user-abi.patch
+== kernel: patch native-4k-signature-hash-cache.patch
+== kernel: patch native-4k-shared-region-slide.patch
+== kernel: patch native-text-fixup.patch
+== kernel: patch non-apple-iommu-bootstrap.patch
+== kernel: patch offline-owner-systemos-mount.patch
+== kernel: patch zzy-native-gpu-addon-mount.patch
+== kernel: patch zzy-staged-system-apps.patch
+== kernel: patch zzyb-native-cryptex-os-view.patch
+== kernel: patch arm64e-threaded-starts.patch
+== kernel: patch native-security-init.patch
+== kernel: patch trustcache-runtime-layout.patch
+== kernel: patch fileset-unmapped-call.patch
+== kernel: patch native-4k-block-split.patch
+== kernel: patch native-modload-lock-order.patch
+== kernel: patch native-union-readdir-eof.patch
+== kernel: patch arm64-ccidx-cache-info.patch
+== kernel: patch arm64-pmap-remove-batch.patch
+== kernel: patch arm64e-workloop-active-eventsource.patch
+== kernel: patch arm64-hotpath-cache-idle.patch
+== kernel: patch arm64-memorystatus-idle-warn.patch
+== kernel: patch arm64-ui-critical-tg-ageout.patch
+== kernel: patch arm64-bcm2837-16k-option.patch
+== kernel: patch bindfs-stable-fsid-uuid-and-ls-store-persist.patch
+== kernel: patch native-wifi-association-event.patch
+== kernel: patch native-non-cprotect-compat.patch
+== kernel: patch native-ktrace-bg-policy.patch
+== kernel: patch arm64-connectivity-tg-isolation.patch
+== kernel: patch arm64-user-ssbs-default.patch
+== kernel: patch arm64-commpage-crypto-from-isar0.patch
+== kernel: patch necp-signing-id-without-appid.patch
+== kernel: patch iokit-platform-serial-string.patch
+== kernel: patch shutdown-initproc-fault-and-proc-rele-guard.patch
+== kernel: patch arm-save-panic-info-null-guard.patch
+== kernel: patch pe-nested-panic-null-info.patch
+== kernel: patch arm64-aff2-mpidr-and-16cpus.patch
+== kernel: patch sheng-platform-power.patch
+== kernel: patch native-smp-secondary.patch
+== kernel: patch zzz-boot-progress.patch
+== kernel: patch darwin26-syscalls.patch
+== kernel: patch darwin26-kpi.patch
+== kernel: patch darwin26-launch-constraint-kpi.patch
+== kernel: patch darwin26-shared-region.patch
+== kernel: patch vm-apple-protect-decrypt-err.patch
+== kernel: patch owner-compat-inject.patch
+== kernel: patch ios-auth-compat-addon-mount.patch
+== kernel: patch zzye-sheng-cpu-idle.patch
+== kernel: patch zzyf-sheng-amp.patch
+== kernel: patch source-storage-runtime.patch
+== kernel: patch zzzz-sheng-ipados27-bringup.patch
+== kernel: patch vmwait-dyld-pager-source-release.patch
+== kernel: patch zzzzzz-sheng-latency-trace.patch
+== kernel: patch zzzzzzzz-sheng-exit-latency.patch
+== kernel: patch zzzzzzzzz-sheng-unnest-trace.patch
+== kernel: patch sheng-wifi-launchd-cache.patch
+== kernel: patch sheng-bluetooth-runtime.patch
+== kernel: patch sheng-main-thread-profile.patch
+== kernel: patch sheng-cache-input-diagnostic.patch
+== kernel: patch sheng-bluetooth-exit-diagnostic.patch
+== kernel: patch zzzzzzzzzz-sheng-sigp-reinit-assert.patch
+== kernel: patch socrates-arm64e-lse-atomics.patch
+== kernel: patch socrates-16k-data-const-fit.patch
+== kernel: patch zzzzzzzzzzz-sheng-edge-matrix.patch
+== kernel: patch sheng-edge-prime-cpu.patch
+== kernel: patch zzzzzz-sheng-bsd-checkpoints.patch
+== kernel: patch sheng-bootstrap-checkpoints.patch
+== kernel: patch sheng-headless-startup-checkpoints.patch
+== kernel: patch sheng-startup-failure-log.patch
+== kernel: patch sheng-process-exit-log.patch
+== kernel: patch sheng-platform-sleep.patch
+== kernel: patch sheng-psci-idle.patch
+== kernel: patch sheng-cpu-sched-ccidx.patch
+== kernel: patch socrates-backlight-overlay-mount.patch
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-xnu-source.py
+Restored 5 omitted public headers from Apple; blob hashes verified
+== kernel: bootstrap pass for compile records and kernel headers
++ bash /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-xnu-4k-baseline.sh
+== compiler/linker errors ==
+Undefined symbols for architecture arm64e.kernel:
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             LD mach.development.bcm2837.unstripped.noctf
+ld: warning: search path '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/.cache/fakeroot/usr/local/lib/kernel/platform' not found
+Undefined symbols for architecture arm64e.kernel:
+  "_boot_cache_input_capture", referenced from:
+      _sheng_dump_user_backtrace in exception.o
+      l_boot_cache_input_capture$auth_ptr$ia$55265 in exception.o
+  "_boot_log_checkpoint", referenced from:
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      _kernel_bootstrap_thread in startup.o
+      ...
+  "_boot_log_panic_record", referenced from:
+      _panic_trap_to_debugger in debug.o
+      l_boot_log_panic_record$auth_ptr$ia$4855 in debug.o
+  "_boot_log_process_exit", referenced from:
+      _proc_prepareexit in kern_exit.o
+      l_boot_log_process_exit$auth_ptr$ia$48814 in kern_exit.o
+  "_boot_log_rounds", referenced from:
+      _bsd_init in bsd_init.o
+  "_boot_log_startup_result", referenced from:
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+      l_boot_log_startup_result$auth_ptr$ia$54535 in kern_exec.o
+  "_boot_log_startup_stage", referenced from:
+      _kernel_startup_log in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      _kernel_bootstrap in startup.o
+      ...
+  "_corecrypto_kext_start", referenced from:
+      _source_corecrypto14_bootstrap in prng_random.o
+  "_native_legacy_display_late_probe", referenced from:
+      _bsd_autoconf in bsd_init.o
+  "_native_legacy_display_probe", referenced from:
+      _bsd_init in bsd_init.o
+      _native_mobile_graphics_client_probe in IOUserClient.cpo
+  "_native_ram_block_gpu_addon", referenced from:
+      _native_gpu_addon_prepare in kern_exec.o
+      l_native_ram_block_gpu_addon$auth_ptr$ia$58622 in kern_exec.o
+  "_native_ram_block_volume_seed", referenced from:
+      _load_init_program in kern_exec.o
+  "_native_source_storage_start", referenced from:
+      _bsd_init in bsd_init.o
+      l_native_source_storage_start$auth_ptr$ia$18983 in bsd_init.o
+  "_native_verified_block_manifest_sha384", referenced from:
+      _native_owner_publish_boot_manifest in IOKitBSDInit.cpo
+      _native_owner_publish_boot_manifest in IOKitBSDInit.cpo
+  "_native_verified_block_root_authorized", referenced from:
+      _bsd_init in bsd_init.o
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+      _load_init_program in kern_exec.o
+  "_native_verified_block_volume_device", referenced from:
+      _load_init_program in kern_exec.o
+  "_sheng_boot_watchdog_policy", referenced from:
+      _load_init_program in kern_exec.o
+      l_sheng_boot_watchdog_policy$auth_ptr$ia$20679 in kern_exec.o
+ld: symbol(s) not found for architecture arm64e.kernel
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[2]: *** [build_all] Error 2
+make[1]: *** [build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make: *** [build] Error 2
+build-xnu-4k-baseline.sh: line 866: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 ${XNU_UBSAN_MINIMAL_RUNTIME:+UBSAN_MINIMAL_RUNTIME="$XNU_UBSAN_MINIMAL_RUNTIME"} BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+== kernel: prepare storage headers
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-stage-aston-root-policies
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/stage-aston-root-policies.py scripts/policies/ios-27.0.1-24A446
+== kernel: archive-02-build-corecrypto-14
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: component-ArmDTPlatform
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: component-ArmCpu
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-libpthread-kernel
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-libpthread-kernel.py
+== kernel: component-VirtioMmioBlock
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py VirtioMmioBlock
+== kernel: archive-08-prepare-socrates-ufs
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py storage
+== kernel: component-RamBlock
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py RamBlock
+== kernel: archive-10-fetch-sheng-dts
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/fetch-sheng-dts.py
+== kernel: archive-11-fetch-adreno-inputs
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/fetch-adreno-inputs.py
+== kernel: archive-12-prepare-sheng-gmu
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-sheng-gmu.py
+== kernel: archive-13-prepare-sheng-gpu-smmu
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-sheng-gpu-smmu.py
+== kernel: archive-14-prepare-sheng-gmu-votes
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-sheng-gmu-votes.py
+== kernel: component-Adreno740
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py Adreno740
+== kernel: archive-16-build-adreno740-kits
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-adreno740-kits.py
+== kernel: archive-17-stage-aston-accelerator-abi
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/stage-aston-accelerator-abi.py
+== kernel: archive-18-build-adreno740-accelerator
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-adreno740-accelerator.py
+== kernel: component-AppleKeyStoreState
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-arm-driver.py AppleKeyStoreState
+== kernel: archive-20-build-gop-legacy-display-27
++ python3 /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-gop-legacy-display-27.py
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:233:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  233 |         at+=snprintf(out+at,cap-at,"W%u t=%llu.%03llus +%llums offer=%lldms done=%lldms\n",e.number,(unsigned long long)(e.submitted/1000000),
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  234 |             (unsigned long long)((e.submitted/1000)%1000),(unsigned long long)((e.submitted-previous)/1000),
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  235 |             e.offered?(long long)((e.offered-e.submitted)/1000):-1LL,e.done?(long long)((e.done-e.submitted)/1000):-1LL);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:417:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  417 |     unsigned at=snprintf(out,cap,"d+5808:");
+      |              ~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:418:88: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  418 |     for(unsigned o=5808;o<5872 && at+16<cap;o+=4){uint32_t v;memcpy(&v,object+o,4);at+=snprintf(out+at,cap-at," %x",v);}
+      |                                                                                      ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:425:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  425 |         at+=snprintf(out+at,cap-at,"C%u pid=%d calls=%u fails=%u regs=%u",c,s.pid,s.calls,s.fails,s.regs);
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:427:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  427 |             at+=snprintf(out+at,cap-at," reg(t%u,p%llx,r%x)=%x",s.reg[r].type,(unsigned long long)s.reg[r].port,s.reg[r].ref,s.reg[r].status);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:428:13: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  428 |         at+=snprintf(out+at,cap-at,"\n");
+      |           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:430:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  430 |             at+=snprintf(out+at,cap-at,"  sel6 args %llx %llx %llx: %u calls %u fails last %x\n",(unsigned long long)s.sel6_seen[k][0],(unsigned long long)s.sel6_seen[k][1],(unsigned long long)s.sel6_seen[k][2],s.sel6_calls[k],s.sel6_fails[k],s.sel6_status[k]);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:432:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  432 |             at+=snprintf(out+at,cap-at,"  s6#%u %x %x %x -> %x [5820]=%x [5824]=%x\n",k,s.seq[k].a,s.seq[k].b,s.seq[k].c,s.seq[k].status,s.seq[k].done,s.seq[k].presented);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:436:23: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  436 |             if(!n)at+=snprintf(out+at,cap-at,"  sel");
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:437:17: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  437 |             at+=snprintf(out+at,cap-at," %u:%u/%u/%x",sel,s.selector_calls[sel],s.selector_fails[sel],s.selector_status[sel]);
+      |               ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:438:29: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  438 |             if(++n%6==0)at+=snprintf(out+at,cap-at,"\n  sel");
+      |                           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:440:18: warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+  440 |         if(n)at+=snprintf(out+at,cap-at,"\n");
+      |                ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/LegacyDisplayProbe.cpp:668:65: warning: implicit conversion changes signedness: 'int' to 'unsigned long' [-Wsign-conversion]
+  668 |                         at += snprintf(line + at, sizeof line - at, " %s(%s,%u,%c)", service->getName(), service->getMetaClass()->getClassName(),
+      |                                                               ~ ^~
+13 warnings generated.
+In file included from /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/kits/sheng/KeyStoreProbe.cpp:13:
+/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/drivers/AppleKeyStoreState/NativeKeyStoreIdentityFile.h:79:30: warning: implicit conversion loses integer precision: 'uint64_t' (aka 'unsigned long long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32]
+   79 |     attrs.nlink = attributes.va_nlink;
+      |                 ~ ~~~~~~~~~~~^~~~~~~~
+1 warning generated.
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py", line 259, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py", line 127, in main
+    firmware = Path(args.touch_firmware) if args.touch_firmware else next(
+                                                                     ~~~~^
+        candidate for candidate in (device / '.cache/firmware/novatek/novatek_nt36532_n81a_fw_csot.bin',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    device / 'firmware/novatek/novatek_nt36532_n81a_fw_csot.bin')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        if candidate.is_file())
+        ^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py", line 91, in main
+    subprocess.run(command, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-sheng-source-drivers.py'), '--tree', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree'), '--device', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/build/socrates-ufs/d9cdb02ce0f9-0c23a99620d4ef2dc745caaead201a2cf6a22a67ca29afb81e969cf7429126c9-43fb847dfa4f'), '--profile', PosixPath('/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/profiles/os/ios-27.0.1-24A446/profile.toml')]' returned non-zero exit status 1.
+NativeLegacyDisplay: -Werror build and arm64e-apple-ios27.0 object audit passed
+AppleKeyStoreState: -Werror build and arm64e-apple-ios27.0 object audit passed
+NativeGOPPresenter: -Werror build and arm64e-apple-ios27.0 object audit passed
+Traceback (most recent call last):
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-gop-legacy-display-27.py", line 462, in <module>
+    print(run(['python3', ROOT / 'scripts/prepare-socrates-ufs.py', 'source-drivers',
+          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               '--tree', ROOT, '--device', DEVICE], text=True), end='')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/build-gop-legacy-display-27.py", line 66, in run
+    return subprocess.check_output([str(x) for x in cmd], timeout=300, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree/scripts/prepare-socrates-ufs.py', 'source-drivers', '--tree', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/tree', '--device', '/Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/device']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /Users/runner/work/socrates-gpu-addon/socrates-gpu-addon/UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/archive-20-build-gop-legacy-display-27.log
