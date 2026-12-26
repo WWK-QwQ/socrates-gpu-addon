@@ -135,6 +135,11 @@ jobs:
           cp device/uefi-inputs/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi
           cp device/uefi-inputs/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b
           shasum -a 256 uefi/Resources/DTBs/socrates.dtb uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b
+          # The socrates UEFI snapshot (f4c67d3) predates the upstream BootShim change that records the
+          # embedded UNXNFAT1 payload into the 0xA70FF000 mailbox; without it UniXNURamDiskDxe finds no
+          # initrd (chosen has no linux,initrd-* either) and UniXNU shows "no boot entry found".
+          git -C uefi apply "$GITHUB_WORKSPACE/device/patches/uefi/bootshim-embedded-payload.patch"
+          grep -q "0x314B44524E584E55" uefi/BootShim/BootShim.S && echo "BootShim publishes the embedded payload mailbox"
           cd device
           python3 scripts/extract-files.py vendor-dump
           python3 scripts/extract-files.py --check
