@@ -1,0 +1,409 @@
+name: socrates-ios27
+
+# Full iOS 27.0.1 (24A446) build for the Redmi K60 Pro (socrates) on a macOS 26 runner:
+#   1. socrates UEFI + huoxk XNU tree (16 KiB CPU pages, NativeMetal GPU userspace)
+#   2. signed root policies and OS/SystemOS hash tables from the iPad17,3 24A446 IPSW
+#   3. boot.img (fastboot boot) and the sparse unixnu root image (dual-system: Android untouched)
+#
+# Iteration: UniXNUPkg declares PcdUniXNUUserdataPayloadOffset for socrates.
+# The device repository is this branch; the UniXNU checkout is the `unixnu-ios27` branch of the
+# same repository (huoxk's base commit f6d2ecb plus the ios-27.0.1-24A446 profile and NativeMetal
+# 7b8620c). The IPSW URL comes from the OS profile and is read with HTTP range requests.
+
+on:
+  push:
+    branches: [socrates-ios27]
+    paths-ignore: ["vendor-dump/**", "uefi-inputs/**", "docs/**", "*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: socrates-ios27-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 330
+    env:
+      OS_PROFILE: ios-27.0.1-24A446
+      WORK: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: checkout device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+          submodules: recursive
+
+      - name: checkout UniXNU (unixnu-ios27 branch)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: unixnu-ios27
+          path: UniXNU-ios27
+          submodules: recursive
+
+      - name: checkout socrates UEFI
+        uses: actions/checkout@v4
+        with:
+          repository: huoxk/uefi-socrates
+          ref: f4c67d3fe15f61e00888e546769baff7b56d90a3
+          path: uefi
+          submodules: false
+
+      - name: select Xcode
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/socrates-ci.log") 2>&1
+          echo "===== select Xcode"
+          set -euo pipefail
+          XCODE_DEV=""
+          if [ -d "/Applications/Xcode_26.6.app/Contents/Developer" ]; then
+            XCODE_DEV="/Applications/Xcode_26.6.app/Contents/Developer"
+          else
+            LATEST_26=$(ls -d /Applications/Xcode_26.*.app 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -n "$LATEST_26" ] && [ -d "$LATEST_26/Contents/Developer" ]; then
+              XCODE_DEV="$LATEST_26/Contents/Developer"
+            fi
+          fi
+          [ -n "$XCODE_DEV" ] || { echo "No Xcode 26 installation found under /Applications" >&2; exit 1; }
+          echo "DEVELOPER_DIR=$XCODE_DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$XCODE_DEV" xcodebuild -version
+          DEVELOPER_DIR="$XCODE_DEV" xcrun --sdk iphoneos --show-sdk-version
+
+      - name: tools
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/socrates-ci.log") 2>&1
+          echo "===== tools"
+          set -euo pipefail
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup unifdef zstd openssl@3 glslang ipsw
+          LLVM_PREFIX=$(brew --prefix llvm)
+          LLD_PREFIX=$(brew --prefix lld)
+          BISON_PREFIX=$(brew --prefix bison)
+          # Keep Homebrew llvm OFF PATH so Xcode clang compiles XNU.
+          {
+            echo "$HOME/.cargo/bin"
+            echo "$BISON_PREFIX/bin"
+          } >> "$GITHUB_PATH"
+          TOOLCHAIN_DIR="$(pwd)/uefi-toolchain"
+          mkdir -p "$TOOLCHAIN_DIR"
+          for name in clang llvm-lib llvm-rc llvm-nm llvm-objcopy llvm-as; do
+            ln -sf "$LLVM_PREFIX/bin/$name" "$TOOLCHAIN_DIR/$name"
+          done
+          ln -sf "$LLD_PREFIX/bin/lld-link" "$TOOLCHAIN_DIR/lld-link"
+          echo "CLANG_BIN=$TOOLCHAIN_DIR/" >> "$GITHUB_ENV"
+
+          rustup toolchain install 1.98.0 --profile minimal --component rust-src
+          rustup default 1.98.0
+
+          ok=1
+          for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput aea compression_tool \
+                   mformat mcopy ipsw unifdef zstd openssl g++ gcc; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; ok=0; }
+          done
+          for t in lld-link llvm-lib llvm-rc llvm-nm llvm-objcopy llvm-as; do
+            [ -x "$TOOLCHAIN_DIR/$t" ] || { echo "missing LLVM tool: $t"; ok=0; }
+          done
+          [ "$ok" = 1 ]
+
+      - name: platform seed
+        env:
+          seed: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
+        run: |
+          if ! [[ "$seed" =~ ^(0[xX])?[0-9a-fA-F]{16}$ ]]; then
+            echo 'Set the repository secret UNIXNU_UNIQUE_CHIP_ID: the 64-bit platform seed (16 hex digits, optional 0x prefix)' >&2
+            exit 1
+          fi
+          echo "::add-mask::$seed"
+          echo "UNIXNU_UNIQUE_CHIP_ID=$seed" >> "$GITHUB_ENV"
+
+      - name: UEFI local inputs and vendor firmware
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/socrates-ci.log") 2>&1
+          echo "===== UEFI local inputs and vendor firmware"
+          set -euo pipefail
+          mkdir -p uefi/Resources/DTBs uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot
+          cp device/vendor-dump/Resources/DTBs/socrates.dtb uefi/Resources/DTBs/socrates.dtb
+          cp device/uefi-inputs/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi
+          cp device/uefi-inputs/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b
+          shasum -a 256 uefi/Resources/DTBs/socrates.dtb uefi/Silicon/Silicium/SiliciumPkg/Applications/UFP/ufpdevicefw.efi uefi/Silicon/Silicium/SiliciumPkg/Include/Resources/SecureBoot/SiPolicy.p7b
+          cd device
+          python3 scripts/extract-files.py vendor-dump
+          python3 scripts/extract-files.py --check
+
+      - name: resolve sources
+        working-directory: device
+        run: |
+          set -o pipefail
+          python3 ../UniXNU-ios27/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tee -a "$RUNNER_TEMP/socrates-ci.log" | tail -60
+          python3 ../UniXNU-ios27/unixnu status -D . --os "$OS_PROFILE" 2>&1 | tail -60 || true
+
+      - name: restore root policies cache
+        id: root-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            device/scripts/policies/ios-27.0.1-24A446
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/socrates-root
+          key: socrates-ios27-root-ios-27.0.1-24A446-v1
+
+      - name: root policies and hash tables
+        if: steps.root-cache.outputs.cache-hit != 'true'
+        working-directory: device
+        run: |
+          set -o pipefail
+          python3 scripts/prepare-socrates-root-policies.py --os "$OS_PROFILE" \
+            --raw-dir "$RUNNER_TEMP/socrates-raw" --build-tables --keep-dmg 2>&1 | tee -a "$RUNNER_TEMP/socrates-ci.log" | tail -120
+
+      - name: save root policies cache
+        if: steps.root-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            device/scripts/policies/ios-27.0.1-24A446
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/socrates-root
+          key: socrates-ios27-root-ios-27.0.1-24A446-v1
+
+      - name: restore Data seed cache
+        id: data-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/data.dbr
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/inputs.json
+          key: socrates-ios27-data-24A446-14gib-v1
+
+      - name: package
+        working-directory: device
+        env:
+          UNIXNU_DATA_GIB: "14"
+        run: |
+          set -euo pipefail
+          seed="$GITHUB_WORKSPACE/$WORK/runtime/data.dbr"
+          args=(--os "$OS_PROFILE" --unixnu ../UniXNU-ios27 --uefi ../uefi --skip-extract)
+          if [ -f "$seed" ]; then
+            echo "reusing Data seed $seed"
+            args+=(--data-ramdisk "$seed")
+          else
+            echo "creating a new Data seed (first installation)"
+            args+=(--init-data)
+          fi
+          bash scripts/package.sh "${args[@]}" 2>&1 | tee -a "$RUNNER_TEMP/socrates-ci.log" | tail -800
+
+      - name: save Data seed cache
+        if: always() && steps.data-cache.outputs.cache-hit != 'true' && hashFiles('UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/data.dbr') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/data.dbr
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/inputs.json
+          key: socrates-ios27-data-24A446-14gib-v1
+
+      - name: userdata root image
+        working-directory: device
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          objects=()
+          for table in "$GITHUB_WORKSPACE/$WORK"/socrates-root/*.vroot; do
+            objects+=(--object "$(basename "$table")=$table")
+          done
+          [ ${#objects[@]} -gt 0 ] || { echo 'no root hash tables found' >&2; exit 1; }
+          python3 ../UniXNU-ios27/unixnu build userdata -D . --os "$OS_PROFILE" "${objects[@]}"
+          image="$GITHUB_WORKSPACE/$WORK/userdata/userdata-root.img"
+          sparse="${image%.img}-sparse.img"
+          python3 scripts/make-sparse-root-image.py "$image" "$sparse" 2>&1 | tee -a "$RUNNER_TEMP/socrates-ci.log" | tail -20
+          parts="$(dirname "$image")/parts"
+          rm -rf "$parts"; mkdir -p "$parts"
+          split -b 1800m -d -a 2 "$sparse" "$parts/part-"
+          (cd "$parts" && shasum -a 256 part-* > parts.sha256)
+          rm -f "$sparse" "$image"
+          ls -lh "$parts"
+          cp "$GITHUB_WORKSPACE/$WORK/userdata/userdata-root.json" "$parts/" 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE/$WORK/boot/boot.img" "$GITHUB_WORKSPACE/$WORK/payload/payload.img" "$parts/" 2>/dev/null || true
+          (cd "$parts" && shasum -a 256 boot.img payload.img >> SHA256SUMS.txt 2>/dev/null || true)
+          cat > "$parts/README.txt" <<'EOF'
+          socrates iOS 27.0.1 (24A446) dual-system image, built on GitHub Actions.
+          unixnu = 32 GiB GPT partition (LBAs 115942144..124330751); Android userdata is untouched.
+
+          1. Download every socrates-ios27-userdata-part-NN artifact and put the part-NN files in one directory.
+          2. Reassemble the Android sparse image:
+               cat part-00 part-01 ... > userdata-root-sparse.img
+               shasum -a 256 -c parts.sha256
+          3. Flash it to the unixnu partition (this overwrites only unixnu):
+               fastboot flash unixnu userdata-root-sparse.img
+          4. Boot the kernel payload once (first installation writes the Data store at the end of unixnu):
+               fastboot boot boot.img
+          5. In the UEFI menu choose "Erase Data, skip Hello, boot" (data-reset=1).
+
+          Keep boot.img paired with these parts: the root hash tables in the image are signed by the
+          owner key baked into that boot image.
+          EOF
+          cat "$parts/README.txt"
+
+      - name: publish diagnostics
+        if: always()
+        run: |
+          set -uo pipefail
+          LOGDIR="$RUNNER_TEMP/ci-logs"
+          mkdir -p "$RUNNER_TEMP"
+          {
+            echo "run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT on $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "--- images"
+            ls -la "$WORK"/boot "$WORK"/payload "$WORK"/kernel "$WORK"/userdata 2>/dev/null || true
+            find UniXNU-ios27/out -maxdepth 5 \( -name '*.vroot' -o -name 'data.dbr' -o -name 'boot.img' -o -name 'payload.img' -o -name 'userdata-root*' -o -name 'parts' \) -exec ls -ld {} \; 2>/dev/null | head -30 || true
+            echo "--- policies"
+            ls -la device/scripts/policies/ios-27.0.1-24A446/*/ 2>/dev/null || true
+            echo "--- log files"
+            for f in "$WORK"/logs/*.log; do echo "===== $f"; tail -n 250 "$f"; done 2>/dev/null || true
+            echo "--- step output"
+            cat "$RUNNER_TEMP/socrates-ci.log" 2>/dev/null || true
+          } > "$RUNNER_TEMP/diag.txt" 2>&1
+          git init -q "$LOGDIR"
+          git -C "$LOGDIR" remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git -C "$LOGDIR" fetch -q --depth 1 origin ci-logs; then
+            git -C "$LOGDIR" checkout -q -B ci-logs FETCH_HEAD
+          else
+            git -C "$LOGDIR" checkout -q --orphan ci-logs
+          fi
+          mkdir -p "$LOGDIR/runs"
+          cp "$RUNNER_TEMP/diag.txt" "$LOGDIR/runs/$GITHUB_RUN_ID.txt"
+          git -C "$LOGDIR" add runs
+          git -C "$LOGDIR" -c user.name=ci -c user.email=ci@local commit -q -m "ci: diagnostics of run $GITHUB_RUN_ID" || true
+          git -C "$LOGDIR" push -q origin HEAD:refs/heads/ci-logs || echo "diagnostics push failed"
+
+      - name: diagnose
+        if: always()
+        run: |
+          echo "--- out tree"
+          ls -la "$WORK" 2>/dev/null || true
+          echo "--- images"
+          find UniXNU-ios27/out -name 'boot.img' -o -name 'payload.img' -o -name 'userdata-root*' -o -name '*.vroot' 2>/dev/null | head -30 || true
+          echo "--- logs"
+          tail -n 100 "$WORK"/logs/*.log 2>/dev/null || true
+
+      - name: images
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-images
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/boot/boot.img
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/boot/boot.json
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/payload/payload.img
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/kernel/kernel.macho
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/package.manifest.json
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/data.dbr
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/runtime/inputs.json
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/socrates-root/*.vroot
+            UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/userdata-root.json
+            device/scripts/policies/ios-27.0.1-24A446/*/manifest.header.bin
+            device/scripts/policies/ios-27.0.1-24A446/*/trusted-key.bin
+            device/scripts/policies/ios-27.0.1-24A446/*/verification.json
+
+      - name: upload userdata part 00
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-00
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-00
+      - name: upload userdata part 01
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-01
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-01
+      - name: upload userdata part 02
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-02
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-02
+      - name: upload userdata part 03
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-03
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-03
+      - name: upload userdata part 04
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-04
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-04
+      - name: upload userdata part 05
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-05
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-05
+      - name: upload userdata part 06
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-06
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-06
+      - name: upload userdata part 07
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-07
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-07
+      - name: upload userdata part 08
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-08
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-08
+      - name: upload userdata part 09
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-09
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-09
+      - name: upload userdata part 10
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-10
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-10
+      - name: upload userdata part 11
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-ios27-userdata-part-11
+          retention-days: 7
+          if-no-files-found: ignore
+          path: UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/userdata/parts/part-11

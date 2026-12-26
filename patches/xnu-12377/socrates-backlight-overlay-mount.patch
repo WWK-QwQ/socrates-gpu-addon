@@ -7,7 +7,7 @@ when boot-arg backlight=1 is set on iOS 27.0.1 (16 KiB).
 
 --- a/bsd/kern/kern_exec.c
 +++ b/bsd/kern/kern_exec.c
-@@ -8995,6 +8995,23 @@
+@@ -8930,6 +8930,23 @@
  				printf("[ios-auth-compat] bin mount stage=%d status=%d\n", auth_bin_stage, auth_bin_status);
  			}
  		}
@@ -30,4 +30,4 @@ when boot-arg backlight=1 is set on iOS 27.0.1 (16 KiB).
 +		}
  	}
  #endif
- 	return 0;
+ }
