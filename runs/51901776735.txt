@@ -1,0 +1,171 @@
+run 51901776735 attempt 1 on 2026-12-26T05:23:35Z
+--- images
+--- policies
+--- log files
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/*.log
+--- step output
+===== select Xcode
+Xcode 26.6
+Build version 17F113
+26.5
+===== tools
+[33mWarning:[0m cmake 4.5.1 is already installed and up-to-date.
+To reinstall 4.5.1, run:
+  brew reinstall cmake
+[33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+To reinstall 1.13.2, run:
+  brew reinstall ninja
+[33mWarning:[0m pkgconf 3.0.11 is already installed and up-to-date.
+To reinstall 3.0.11, run:
+  brew reinstall pkgconf
+[33mWarning:[0m rustup 1.29.3 is already installed and up-to-date.
+To reinstall 1.29.3, run:
+  brew reinstall rustup
+[33mWarning:[0m zstd 1.6.0 is already installed and up-to-date.
+To reinstall 1.6.0, run:
+  brew reinstall zstd
+[33mWarning:[0m openssl@3 3.5.10 is already installed and up-to-date.
+To reinstall 3.5.10, run:
+  brew reinstall openssl@3
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest dtc (1.8.1)
+✔︎ Bottle Manifest llvm (23.1.7_1)
+✔︎ Bottle Manifest lld (23.1.7)
+✔︎ Bottle Manifest mtools (4.0.50)
+✔︎ Bottle Manifest bison (3.8.2)
+✔︎ Bottle Manifest unifdef (2.12)
+✔︎ Bottle Manifest glslang (16.7.0)
+✔︎ Bottle Manifest ipsw (3.1.762)
+[34m==>[0m [1mWould install 8 formulae:[0m
+dtc      1.8.1     (145.6KB)
+llvm     23.1.7_1  (457.1MB)
+lld      23.1.7    (1.9MB)
+mtools   4.0.50    (185KB)
+bison    3.8.2     (1.1MB)
+unifdef  2.12      (59.3KB)
+glslang  16.7.0    (928.1KB)
+ipsw     3.1.762   (27.8MB)
+[34m==>[0m [1mWould install 1 dependency for llvm:[0m
+z3 5.5.0
+[34m==>[0m [1mWould install 2 dependencies for lld:[0m
+z3    5.5.0
+llvm  23.1.7_1
+[34m==>[0m [1mWould install 2 dependencies for glslang:[0m
+spirv-headers  1.4.363.0
+spirv-tools    1.4.363.0
+[32m==>[0m [1mFetching downloads for: [32mdtc[39m, [32mllvm[39m, [32mlld[39m, [32mmtools[39m, [32mbison[39m, [32munifdef[39m, [32mglslang[39m and [32mipsw[39m[0m
+✔︎ Bottle Manifest z3 (5.5.0)
+✔︎ Bottle Manifest spirv-headers (1.4.363.0)
+✔︎ Bottle dtc (1.8.1)
+✔︎ Bottle Manifest spirv-tools (1.4.363.0)
+✔︎ Bottle unifdef (2.12)
+✔︎ Bottle mtools (4.0.50)
+✔︎ Bottle lld (23.1.7)
+✔︎ Bottle bison (3.8.2)
+✔︎ Bottle glslang (16.7.0)
+✔︎ Bottle spirv-headers (1.4.363.0)
+✔︎ Bottle spirv-tools (1.4.363.0)
+✔︎ Bottle ipsw (3.1.762)
+✔︎ Bottle z3 (5.5.0)
+✔︎ Bottle llvm (23.1.7_1)
+[34m==>[0m [1mPouring dtc--1.8.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/dtc/1.8.1: 19 files, 588.2KB
+[32m==>[0m [1mInstalling llvm dependency: [32mz3[39m (5.5.0)[0m
+[34m==>[0m [1mPouring z3--5.5.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.7MB
+[32m==>[0m [1mInstalling [32mllvm[39m[0m
+[34m==>[0m [1mPouring llvm--23.1.7_1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+[34m==>[0m [1mPouring lld--23.1.7.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/lld/23.1.7: 44 files, 6MB
+[34m==>[0m [1mPouring mtools--4.0.50.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/mtools/4.0.50: 69 files, 603.2KB
+[34m==>[0m [1mPouring bison--3.8.2.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/bison/3.8.2: 100 files, 3.9MB
+[34m==>[0m [1mPouring unifdef--2.12.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/unifdef/2.12: 10 files, 296.1KB
+[32m==>[0m [1mInstalling dependencies for glslang:[0m [32mspirv-headers[39m and [32mspirv-tools[39m[0m
+[32m==>[0m [1mInstalling glslang dependency: [32mspirv-headers[39m (1.4.363.0)[0m
+[34m==>[0m [1mPouring spirv-headers--1.4.363.0.all.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/spirv-headers/1.4.363.0: 98 files, 3.8MB
+[32m==>[0m [1mInstalling glslang dependency: [32mspirv-tools[39m (1.4.363.0)[0m
+[34m==>[0m [1mPouring spirv-tools--1.4.363.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/spirv-tools/1.4.363.0: 52 files, 10.2MB
+[32m==>[0m [1mInstalling [32mglslang[39m[0m
+[34m==>[0m [1mPouring glslang--16.7.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/glslang/16.7.0: 36 files, 3.3MB
+[34m==>[0m [1mPouring ipsw--3.1.762.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/ipsw/3.1.762: 10 files, 87.2MB
+[32m==>[0m [1mCaveats[0m
+Bash completion has been installed to:
+  /opt/homebrew/etc/bash_completion.d
+[34m==>[0m [1mllvm[0m
+CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD and LLDB are now provided in separate formulae:
+  brew install lld
+  brew install lldb
+
+Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+see https://github.com/llvm/llvm-project/pull/205370
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable
+(support for this may be removed in a future major LLVM release):
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have llvm first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+
+For compilers to find llvm you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+  export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+
+For cmake to find llvm you may need to set:
+  export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+[34m==>[0m [1mbison[0m
+bison is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have bison first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/bison/bin:\$PATH >> /Users/runner/.bash_profile
+
+For compilers to find bison you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/bison/lib
+[34m==>[0m [1munifdef[0m
+unifdef is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have unifdef first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/unifdef/bin:\$PATH >> /Users/runner/.bash_profile
+info: syncing channel updates for 1.98.0-aarch64-apple-darwin
+info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+info: downloading 4 components
+
+  1.98.0-aarch64-apple-darwin installed - rustc 1.98.0 (88d9e12ae 2026-08-18)
+
+info: self-update is disabled for this build of rustup
+info: any updates to rustup will need to be fetched with your system package manager
+info: using existing install for 1.98.0-aarch64-apple-darwin
+info: default toolchain set to 1.98.0-aarch64-apple-darwin
+
+  1.98.0-aarch64-apple-darwin unchanged - rustc 1.98.0 (88d9e12ae 2026-08-18)
+
+missing LLVM tool: llvm-as
