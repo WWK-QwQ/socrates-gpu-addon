@@ -1,0 +1,6 @@
+run 51901196088 attempt 1 on 2026-12-26T05:12:41Z
+--- images
+--- policies
+--- log files
+===== UniXNU-ios27/out/socrates/ios-27.0.1-24A446/socrates_ios27/logs/*.log
+--- step output
