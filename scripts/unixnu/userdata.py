@@ -91,6 +91,8 @@ def build(ctx, dry_run=False):
         tool('hdiutil', 'the disk images are attached with macOS hdiutil')
     source = Ipsw(ctx)
     capacity = (spec['last_lba'] - spec['first_lba'] + 1) * spec.get('lba_bytes', 4096)
+    # The GPT entry the image is written to; a dual-system board keeps the iOS root in its own partition.
+    partition = spec.get('partition', 'userdata')
     windows = []
     for window in spec.get('windows', []):
         try:
@@ -131,9 +133,9 @@ def build(ctx, dry_run=False):
     if len(layout) + len(objects) > 8 or len(layout) > 4 or len(objects) > 4:
         raise Error('the root manifest holds at most 4 windows and 4 data objects')
     total = cursor
-    log(f'userdata: image {total} bytes ({total / 2**30:.2f} GiB) in a partition of {capacity} bytes')
+    log(f'userdata: image {total} bytes ({total / 2**30:.2f} GiB) in the {partition} partition of {capacity} bytes')
     if total > capacity:
-        raise Error('the image is larger than the userdata partition')
+        raise Error(f'the image is larger than the {partition} partition')
     for name, dmg in sources:
         log(f'userdata: {name} from {dmg.name}')
     out, image, report = paths(ctx)
@@ -177,7 +179,7 @@ def build(ctx, dry_run=False):
     data = {'image_bytes': total, 'image_sha256': sha256_file(image), 'manifest_sha256': hashlib.sha256(bytes(header)).hexdigest(),
             'windows': [{'name': n, 'offset': o, 'size': s, 'sha256': d.hex()} for n, o, s, d in entries],
             'objects': [{'name': n, 'offset': o, 'size': s, 'sha256': d.hex()} for n, o, s, d in object_entries],
-            'userdata_bytes': capacity, 'flash_command': f'fastboot flash userdata {image}',
+            'userdata_bytes': capacity, 'partition': partition, 'flash_command': f'fastboot flash {partition} {image}',
             'source': 'remote' if source.remote else 'local', 'hardware_tested': False}
     report.write_text(json.dumps(data, indent=2) + '\n')
     log(f'userdata: {image}')
