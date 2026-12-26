@@ -50,3 +50,7 @@
 
   ## ASCII model name reported by menu plugins that export device files.
   gUniXNUPkgTokenSpaceGuid.PcdUniXNUDeviceModel|"UniXNU"|VOID*|0x00000004
+
+  ## Address where a board UEFI stage leaves the userdata payload for the boot
+  #  menu installation path; platforms that do not use it keep the default 0.
+  gUniXNUPkgTokenSpaceGuid.PcdUniXNUUserdataPayloadOffset|0|UINT64|0x00000005
